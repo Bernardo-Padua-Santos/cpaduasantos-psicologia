@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -26,17 +26,18 @@
     </script>
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Saltar para o conteúdo</a>
     <header>
         <div class="logo">
           <a href="index.html">
-            <img src="images/logo.png" alt="Logo Carolina" class="logo-img">
+            <img src="images/logo.png" alt="Carolina Pádua Santos, Psicóloga Clínica" class="logo-img">
           </a>
           <div class="logo-text">
             <h1>Carolina Pádua Santos</h1>
             <h4 id="subtitle">Psicóloga Clínica</h4>
           </div>
         </div>
-        <div class="hamburger" id="hamburger">☰</div>
+        <button class="hamburger" id="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">☰</button>
         <div class="header-right desktop-nav">
           <nav>
             <ul>
@@ -47,7 +48,7 @@
               <li><a id="menu-contacts" href="contact.html">Contactos</a></li>
             </ul>
           </nav>
-          <select id="lang-switch">
+          <select id="lang-switch" aria-label="Idioma / Language">
             <option value="pt">Português</option>
             <option value="en">English</option>
           </select>
@@ -61,7 +62,7 @@
           <li><a id="menu-faq-mobile" href="faqs.html">FAQs</a></li>
           <li><a id="menu-contacts-mobile" href="contact.html">Contactos</a></li>
           <li>
-            <select id="lang-switch-mobile">
+            <select id="lang-switch-mobile" aria-label="Idioma / Language">
               <option value="pt">Português</option>
               <option value="en">English</option>
             </select>
@@ -71,26 +72,92 @@
       <div class="overlay hidden" id="overlay"></div>
 
 
-    <div class="consultas_image">
-        <img id="consultas_image" src="images/1_PT.jpg">
-    </div>
+    <main id="main-content">
 
-    <div class="container_appointment">
-        <img id="appointment1" src="images/2.png">
-    </div>
-    <div class="container_appointment">
-        <img id="appointment2" src="images/3.png">
-    </div>
-    <div class="container_appointment">
-        <img id="appointment3" src="images/4.png">
-    </div>
-    <div class="container_appointment">
-      <img id="appointment4" src="images/5.png">
-      <br/>
-      <a href="https://forms.gle/BuqVzcLLwpvBvoFv8">
-        <button id="formButton">Formulário</button>
-      </a>
-    </div>      
+      <div class="consultas_image">
+        <!-- Decorative only: the same stock photo in both languages, so no alt text. -->
+        <img id="consultas_image" src="images/1_PT.jpg" alt="">
+      </div>
+
+      <section class="consultas-block consultas-intro">
+        <h2 id="consultas-intro-title" class="consultas-heading-mixed">
+          <span class="rose">Sem</span> complicações, <span class="rose">sem</span> deslocações, com a <span class="rose">mesma</span> eficácia
+        </h2>
+        <p id="consultas-intro-text">
+          A <strong>consulta online</strong> é uma <strong>alternativa segura, eficaz e confortável</strong> para quem procura apoio psicológico sem os desafios das deslocações. Com um funcionamento semelhante ao da consulta presencial, o <strong>acompanhamento online segue todas as diretrizes da prática clínica</strong>, garantindo um processo terapêutico de qualidade e sem comprometer os resultados.
+        </p>
+      </section>
+
+      <section class="consultas-block">
+        <h2 class="visually-hidden" id="consultas-cards-title">Detalhes das consultas</h2>
+        <ul class="info-cards" id="info-cards" aria-labelledby="consultas-cards-title">
+          <li class="info-card">
+            <h3>Público-alvo</h3>
+            <img src="images/icon-publico.png" alt="" class="info-card-icon">
+            <p>Adolescentes e Adultos</p>
+          </li>
+          <li class="info-card">
+            <h3>Custo</h3>
+            <img src="images/icon-custo.png" alt="" class="info-card-icon">
+            <p>45€ (valor com IVA incluído)</p>
+          </li>
+          <li class="info-card">
+            <h3>Duração</h3>
+            <img src="images/icon-duracao.png" alt="" class="info-card-icon">
+            <p>50 minutos</p>
+          </li>
+          <li class="info-card">
+            <h3>Plataforma</h3>
+            <img src="images/icon-plataforma.png" alt="" class="info-card-icon">
+            <p>Google Meet ou Microsoft Teams</p>
+          </li>
+          <li class="info-card">
+            <h3>Horários flexíveis</h3>
+            <img src="images/icon-horarios.png" alt="" class="info-card-icon">
+            <p>2ª feira a sábado<small>mediante disponibilidade</small></p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="consultas-block consultas-areas">
+        <h2 id="areas-title">Áreas de intervenção</h2>
+        <ul class="areas-list" id="areas-list">
+          <li>Ansiedade</li>
+          <li>Depressão</li>
+          <li>Autoestima</li>
+          <li>Comunicação</li>
+          <li>Mudanças de vida</li>
+          <li>Desenvolvimento pessoal</li>
+          <li>Burnout</li>
+          <li>Perturbações do sono</li>
+          <li>Perturbações do comportamento alimentar</li>
+          <li>Relacionamentos interpessoais, amorosos e familiares</li>
+          <li>Psicologia Perinatal (saúde mental na gravidez e pós-parto)</li>
+          <li>Aconselhamento parental</li>
+          <li>Perturbações do neurodesenvolvimento</li>
+          <li>Gestão e autorregulação de emoções</li>
+          <li>Medos e fobias</li>
+          <li>Adaptação a doenças crónicas</li>
+        </ul>
+      </section>
+
+      <section class="consultas-block">
+        <div class="booking-card">
+          <h2 id="booking-title">Agende a sua consulta!</h2>
+          <ol class="booking-steps" id="booking-steps">
+            <li><strong>Preencha o formulário</strong>, indicando a sua disponibilidade.</li>
+            <li><strong>Receberá um e-mail</strong> para agendamento da consulta.</li>
+            <li><strong>Após confirmação do agendamento</strong>, serão enviados os dados para pagamento.</li>
+            <li><strong>O pagamento deve ser efetuado</strong> por transferência bancária até 24 horas antes da consulta, para garantir a reserva da vaga.</li>
+            <li><strong>Após a confirmação do pagamento</strong>, receberá por e-mail o link de acesso à sessão.</li>
+          </ol>
+          <a class="booking-cta" href="https://forms.gle/BuqVzcLLwpvBvoFv8" target="_blank" rel="noopener">
+            <button id="formButton" type="button">Formulário</button>
+          </a>
+        </div>
+      </section>
+
+    </main>      
 
     <script src="script_consultations.js"></script>
     <div id="footer-placeholder"></div>

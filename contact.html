@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -26,10 +26,11 @@
     </script>
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Saltar para o conteúdo</a>
   <header>
     <div class="logo">
       <a href="index.html">
-        <img src="images/logo.png" alt="Logo Carolina" class="logo-img">
+        <img src="images/logo.png" alt="Carolina Pádua Santos, Psicóloga Clínica" class="logo-img">
       </a>
       <div class="logo-text">
         <h1>Carolina Pádua Santos</h1>
@@ -37,7 +38,7 @@
       </div>
     </div>
 
-    <div class="hamburger" id="hamburger">☰</div>
+    <button class="hamburger" id="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">☰</button>
 
     <div class="header-right desktop-nav">
       <nav>
@@ -49,7 +50,7 @@
           <li><a id="menu-contacts" href="contact.html">Contactos</a></li>
         </ul>
       </nav>
-      <select id="lang-switch">
+      <select id="lang-switch" aria-label="Idioma / Language">
         <option value="pt">Português</option>
         <option value="en">English</option>
       </select>
@@ -64,7 +65,7 @@
       <li><a id="menu-faq-mobile" href="faqs.html">FAQs</a></li>
       <li><a id="menu-contacts-mobile" href="contact.html">Contactos</a></li>
       <li>
-        <select id="lang-switch-mobile">
+        <select id="lang-switch-mobile" aria-label="Idioma / Language">
           <option value="pt">Português</option>
           <option value="en">English</option>
         </select>
@@ -73,7 +74,7 @@
   </div>
   <div class="overlay hidden" id="overlay"></div>
 
-  <main>
+  <main id="main-content">
       <p id="contact-description">
         Para mais informações ou esclarecimento de dúvidas, não hesite em entrar em contacto: 
       </p>
@@ -84,8 +85,13 @@
         <input type="hidden" name="lang" id="form-lang">
 
       
-        <input id="contact-form-name" type="text" name="name" placeholder="Nome" required>
-        <input type="email" name="email" placeholder="Email" required>
+        <label class="visually-hidden" for="contact-form-name" id="contact-form-name-label">Nome</label>
+        <input id="contact-form-name" type="text" name="name" placeholder="Nome" autocomplete="name" required>
+
+        <label class="visually-hidden" for="contact-form-email" id="contact-form-email-label">Email</label>
+        <input id="contact-form-email" type="email" name="email" placeholder="Email" autocomplete="email" required>
+
+        <label class="visually-hidden" for="contact-form-message" id="contact-form-message-label">Mensagem</label>
         <textarea id="contact-form-message" name="message" placeholder="Mensagem" required></textarea>
       
         <input type="checkbox" name="botcheck" class="hidden" style="display: none;">

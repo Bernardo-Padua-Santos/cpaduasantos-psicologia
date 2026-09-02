@@ -439,25 +439,7 @@ footer {
 }
 
 
-.container_appointment {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  margin-top: 40px;
-  margin-bottom: 60px;
-}
-
-#appointment4 {
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
-
 #formButton {
-  position: absolute;
-  bottom: 4em; /* scalable to image height */
-  left: 50%;
-  transform: translateX(-50%);
   background-color: #a35d5d;
   color: white;
   padding: 10px 25px;
@@ -472,18 +454,6 @@ footer {
 
 #formButton:hover {
   background-color: #804848;
-}
-
-@media (max-width: 768px) {
-  #formButton {
-    bottom: 2.5em;
-  }
-}
-
-@media (max-width: 480px) {
-  #formButton {
-    bottom: 2em;
-  }
 }
 
 
@@ -625,7 +595,6 @@ footer {
   font-size: 18px;
   font-weight: bold;
   border: none;
-  outline: none;
   cursor: pointer;
   text-align: left;
   border-radius: 5px;
@@ -824,6 +793,11 @@ img {
   color: #a35d5d;
   z-index: 1001;
   display: none;
+  /* reset the browser's default button chrome — visually identical to the old <div> */
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
 }
 
 .mobile-menu {
@@ -1028,5 +1002,299 @@ img {
     white-space: nowrap;
     border-radius: 4px;
     line-height: 1;
+  }
+}
+
+
+/* === ACCESSIBILITY UTILITIES === */
+
+/* Visible to screen readers, invisible on screen — used for form labels. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Keyboard focus indicator. Only shows for keyboard users, never on mouse click. */
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+.faq-question:focus-visible {
+  outline: 3px solid #a35d5d;
+  outline-offset: 2px;
+}
+
+/* Skip link: first tab stop, hidden until focused. */
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -60px;
+  z-index: 2000;
+  background-color: #a35d5d;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 0 0 6px 6px;
+  text-decoration: none;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  transition: top 0.2s ease-in-out;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* === FOOTER: EMERGENCY SIGNPOSTING === */
+
+.footer-emergency {
+  max-width: 640px;
+  margin: 16px auto 0;
+  padding-top: 14px;
+  border-top: 1px solid #ddd0c4;
+  text-align: center;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  /* #8b5e5a on #f4ece2 clears WCAG AA; #b57e79 would not */
+  color: #8b5e5a;
+}
+
+
+/* === CONSULTAS PAGE ===
+   Rebuilt from the text that used to be baked into images/2-5.png.
+   Colours sampled from those originals: heading rose #b98585 (3.11:1 on white —
+   clears AA for large text), step numerals #ae7272, card surface #f8f3f3. */
+
+.consultas-block {
+  max-width: 940px;
+  margin: 0 auto 60px;
+  padding: 0 20px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.consultas-intro {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.consultas-heading-mixed,
+.consultas-areas h2,
+.booking-card h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0 0 26px;
+  text-wrap: balance;
+}
+
+.consultas-heading-mixed {
+  color: #3a3a3a;
+}
+
+.consultas-heading-mixed .rose,
+.consultas-areas h2,
+.booking-card h2 {
+  color: #b98585;
+}
+
+.consultas-areas h2,
+.booking-card h2 {
+  text-align: center;
+}
+
+.consultas-intro p {
+  max-width: 780px;
+  margin: 0 auto;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #3a3a3a;
+}
+
+/* --- the five detail cards --- */
+
+.info-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+
+.info-card {
+  /* style.css sets box-sizing on body only, and it does not inherit, so the
+     26/20px padding would otherwise be added outside the 258px basis and only
+     two cards would fit per row instead of three. */
+  box-sizing: border-box;
+  flex: 0 1 258px;
+  min-height: 258px;
+  background-color: #f8f3f3;
+  border-radius: 26px;
+  padding: 26px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.info-card h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #3a3a3a;
+}
+
+.info-card-icon {
+  height: 72px;
+  width: auto;
+  margin: 4px 0;
+}
+
+.info-card p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #3a3a3a;
+}
+
+.info-card p small {
+  display: block;
+  font-size: 0.82rem;
+  margin-top: 2px;
+}
+
+/* --- áreas de intervenção --- */
+
+.areas-list {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 720px;
+}
+
+.areas-list li {
+  position: relative;
+  padding: 0 0 0 36px;
+  margin-bottom: 14px;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #3a3a3a;
+}
+
+.areas-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.15em;
+  width: 20px;
+  height: 20px;
+  background-image: url("images/bullet-rose.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+/* --- agende a sua consulta --- */
+
+.booking-card {
+  background-color: #f8f3f3;
+  border-radius: 40px;
+  padding: 40px 48px 48px;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.booking-steps {
+  list-style: none;
+  counter-reset: booking-step;
+  margin: 0;
+  padding: 0;
+}
+
+.booking-steps li {
+  counter-increment: booking-step;
+  position: relative;
+  padding-left: 42px;
+  margin-bottom: 22px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #3a3a3a;
+}
+
+.booking-steps li::before {
+  content: counter(booking-step);
+  position: absolute;
+  left: 0;
+  top: -0.12em;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #ae7272;
+  line-height: 1;
+}
+
+.booking-cta {
+  display: block;
+  text-align: center;
+  margin-top: 34px;
+}
+
+@media (max-width: 768px) {
+  .consultas-heading-mixed,
+  .consultas-areas h2,
+  .booking-card h2 {
+    font-size: 1.45rem;
+  }
+
+  .booking-card {
+    padding: 30px 24px 36px;
+    border-radius: 28px;
+  }
+
+  .booking-steps li {
+    padding-left: 34px;
+  }
+
+  .booking-steps li::before {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .consultas-block {
+    margin-bottom: 44px;
+    padding: 0 16px;
+  }
+
+  .info-card {
+    flex: 1 1 100%;
+    min-height: 0;
+  }
+
+  .areas-list li {
+    padding-left: 30px;
+  }
+
+  .areas-list li::before {
+    width: 17px;
+    height: 17px;
   }
 }

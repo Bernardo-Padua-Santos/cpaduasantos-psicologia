@@ -10,6 +10,10 @@
         "online_consultations": "Consultas de Psicologia Online",
         "book_your_consultation": "Marque já a sua consulta!",
         "book_now": "Marcar agora",
+        "alt": {
+            "mission": "Missão, idiomas e valores: promover a saúde mental e o bem-estar psicológico, consultas online em português e inglês, com empatia, aceitação, transparência, crescimento pessoal, confidencialidade e ética.",
+            "carolina": "Retrato de Carolina Pádua Santos"
+        },
         "quotes": {
           "jung": "“Quem olha para fora sonha, quem olha para dentro desperta.”",
           "jung_author": "Carl Jung"
@@ -65,9 +69,48 @@
                 "license": "(Cédula Profissional nº 26083)"
             }
         },
+        "consultations": {
+            "intro_title_html": "<span class=\"rose\">Sem</span> complicações, <span class=\"rose\">sem</span> deslocações, com a <span class=\"rose\">mesma</span> eficácia",
+            "intro_text_html": "A <strong>consulta online</strong> é uma <strong>alternativa segura, eficaz e confortável</strong> para quem procura apoio psicológico sem os desafios das deslocações. Com um funcionamento semelhante ao da consulta presencial, o <strong>acompanhamento online segue todas as diretrizes da prática clínica</strong>, garantindo um processo terapêutico de qualidade e sem comprometer os resultados.",
+            "cards": [
+                { "title": "Público-alvo", "text": "Adolescentes e Adultos" },
+                { "title": "Custo", "text": "45€ (valor com IVA incluído)" },
+                { "title": "Duração", "text": "50 minutos" },
+                { "title": "Plataforma", "text": "Google Meet ou Microsoft Teams" },
+                { "title": "Horários flexíveis", "text": "2ª feira a sábado", "note": "mediante disponibilidade" }
+            ],
+            "areas_title": "Áreas de intervenção",
+            "areas": [
+                "Ansiedade",
+                "Depressão",
+                "Autoestima",
+                "Comunicação",
+                "Mudanças de vida",
+                "Desenvolvimento pessoal",
+                "Burnout",
+                "Perturbações do sono",
+                "Perturbações do comportamento alimentar",
+                "Relacionamentos interpessoais, amorosos e familiares",
+                "Psicologia Perinatal (saúde mental na gravidez e pós-parto)",
+                "Aconselhamento parental",
+                "Perturbações do neurodesenvolvimento",
+                "Gestão e autorregulação de emoções",
+                "Medos e fobias",
+                "Adaptação a doenças crónicas"
+            ],
+            "booking_title": "Agende a sua consulta!",
+            "booking_steps_html": [
+                "<strong>Preencha o formulário</strong>, indicando a sua disponibilidade.",
+                "<strong>Receberá um e-mail</strong> para agendamento da consulta.",
+                "<strong>Após confirmação do agendamento</strong>, serão enviados os dados para pagamento.",
+                "<strong>O pagamento deve ser efetuado</strong> por transferência bancária até 24 horas antes da consulta, para garantir a reserva da vaga.",
+                "<strong>Após a confirmação do pagamento</strong>, receberá por e-mail o link de acesso à sessão."
+            ]
+        },
         "contacts": {
             "contact_description": "Para mais informações ou esclarecimento de dúvidas, não hesite em entrar em contacto:",
             "contact_form_name": "Nome",
+            "contact_form_email": "Email",
             "contact_form_message": "Mensagem",
             "contact_form_submit": "Enviar"
         },
@@ -115,7 +158,8 @@
       },
       "footer": {
           "privacy_policy": "Política de Privacidade",
-          "terms_of_use": "Termos de Utilização"
+          "terms_of_use": "Termos de Utilização",
+          "emergency_notice": "Este site não presta apoio em situações de emergência. Se precisa de ajuda imediata, contacte o SNS 24 (808 24 24 24), o 112, ou a SOS Voz Amiga (213 544 545)."
       },
     "privacy": {
       "title": "Política de Privacidade",
@@ -145,6 +189,10 @@
     "online_consultations": "Online Psychological Consultations",
     "book_your_consultation": "Book your consultation now!",
     "book_now": "Book Now",
+    "alt": {
+      "mission": "Mission, languages and values: promoting mental health and psychological wellbeing, online consultations in Portuguese and English, with empathy, acceptance, transparency, personal growth, confidentiality and ethics.",
+      "carolina": "Portrait of Carolina Pádua Santos"
+    },
     "quotes": {
       "jung": "“Who looks outside dreams, who looks inside awakes.”",
       "jung_author": "Carl Jung"
@@ -200,9 +248,48 @@
                 "license": "(Professional License No. 26083)"
             }
   },
+    "consultations": {
+      "intro_title_html": "<span class=\"rose\">No</span> hassle, <span class=\"rose\">no</span> travel, <span class=\"rose\">just as</span> effective",
+      "intro_text_html": "<strong>Online therapy</strong> is a <strong>safe, effective, and comfortable alternative</strong> for those seeking psychological support without the challenges of commuting. With a structure similar to in-person sessions, <strong>online therapy follows all clinical practice guidelines</strong>, ensuring a high-quality therapeutic process with no compromise on results.",
+      "cards": [
+        { "title": "Target", "text": "Adolescents and Adults" },
+        { "title": "Cost", "text": "45€ (VAT included)" },
+        { "title": "Duration", "text": "50 minutes" },
+        { "title": "Platform", "text": "Google Meet or Microsoft Teams" },
+        { "title": "Flexible scheduling", "text": "Monday to Saturday", "note": "subject to availability" }
+      ],
+      "areas_title": "Fields of intervention",
+      "areas": [
+        "Anxiety",
+        "Depression",
+        "Self-esteem",
+        "Communication",
+        "Life transitions",
+        "Self-Development",
+        "Burnout",
+        "Sleep disorders",
+        "Eating disorders",
+        "Interpersonal, romantic, and family relationships",
+        "Perinatal Psychology (mental health during pregnancy and postpartum)",
+        "Parental counseling",
+        "Neurodevelopmental disorders",
+        "Emotion management and self-regulation",
+        "Fears and phobias",
+        "Adaptation to chronic illnesses"
+      ],
+      "booking_title": "Book your consultation!",
+      "booking_steps_html": [
+        "<strong>Fill out the form</strong>, indicating your availability.",
+        "<strong>You will receive an e-mail</strong> to schedule your consultation.",
+        "<strong>Once the consultation is confirmed</strong>, payment details will be sent.",
+        "<strong>Payment must be made</strong> via bank transfer at least 24 hours before the session to ensure the appointment reservation.",
+        "<strong>After payment is confirmed</strong>, you will receive an email with the video call access link."
+      ]
+    },
   "contacts": {
     "contact_description": "For more information or any questions, feel free to get in touch:",
     "contact_form_name": "Name",
+    "contact_form_email": "Email",
     "contact_form_message": "Message",
     "contact_form_submit": "Send"
   },
@@ -250,7 +337,8 @@
   },
   "footer": {
     "privacy_policy": "Privacy Policy",
-    "terms_of_use": "Terms of Use"
+    "terms_of_use": "Terms of Use",
+    "emergency_notice": "This website does not provide emergency support. If you need immediate help, contact SNS 24 (808 24 24 24), 112, or SOS Voz Amiga (213 544 545)."
   },
   "privacy": {
     "title": "Privacy Policy",

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -26,15 +26,16 @@
     </script>
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Saltar para o conteúdo</a>
     <header>
         <div class="logo">
-          <img src="images/logo.png" alt="Logo Carolina" class="logo-img">
+          <img src="images/logo.png" alt="Carolina Pádua Santos, Psicóloga Clínica" class="logo-img">
           <div class="logo-text">
             <h1>Carolina Pádua Santos</h1>
             <h4 id="subtitle">Psicóloga Clínica</h4>
           </div>
         </div>
-        <div class="hamburger" id="hamburger">☰</div>
+        <button class="hamburger" id="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">☰</button>
         <div class="header-right desktop-nav">
           <nav>
             <ul>
@@ -45,7 +46,7 @@
               <li><a id="menu-contacts" href="contact.html">Contactos</a></li>
             </ul>
           </nav>
-          <select id="lang-switch">
+          <select id="lang-switch" aria-label="Idioma / Language">
             <option value="pt">Português</option>
             <option value="en">English</option>
           </select>
@@ -60,7 +61,7 @@
           <li><a id="menu-faq-mobile" href="faqs.html">FAQs</a></li>
           <li><a id="menu-contacts-mobile" href="contact.html">Contactos</a></li>
           <li>
-            <select id="lang-switch-mobile">
+            <select id="lang-switch-mobile" aria-label="Idioma / Language">
               <option value="pt">Português</option>
               <option value="en">English</option>
             </select>
@@ -69,7 +70,7 @@
       </div>
       <div class="overlay hidden" id="overlay"></div>
 
-    <div class="video-container">
+    <div class="video-container" id="main-content" role="main">
         <video autoplay loop muted playsinline id="background-video">
             <source src="images/consultasOnline.mp4" type="video/mp4">
             Your browser does not support the video tag.
@@ -83,7 +84,7 @@
     </div>
     <div class="container" margin="auto">
         <div class="test_image" id="testImage" margin="auto">
-            <img id="missionImage" src="images/CastanhoMontagemFotografiaClássicaPublicaçãoFacebook.png">
+            <img id="missionImage" src="images/CastanhoMontagemFotografiaClássicaPublicaçãoFacebook.png" alt="Missão, idiomas e valores: promover a saúde mental e o bem-estar psicológico, consultas online em português e inglês, com empatia, aceitação, transparência, crescimento pessoal, confidencialidade e ética.">
 
         </div>
     </div>

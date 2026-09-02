@@ -5,9 +5,11 @@ document.addEventListener("DOMContentLoaded", () => {
   let translations = {}; // Store translations here
 
   // Load translations from the JSON file
-  fetch("translations.json")
-    .then((response) => response.json())
-    .then((data) => {
+  Promise.all([
+    fetch("translations.json").then((response) => response.json()),
+    footerReady
+  ])
+    .then(([data]) => {
       translations = data;
       setLanguage(localStorage.getItem('lang'));
     })
@@ -37,30 +39,52 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("menu-consultations-mobile").innerText = translations[lang].menu.consultations;
     document.getElementById("menu-contacts-mobile").innerText = translations[lang].menu.contacts;
 
-    const imageMappings = {
-      "pt": {
-          appointment1: "images/2.png",
-          appointment2: "images/3.png",
-          appointment3: "images/4.png",
-          appointment4: "images/5.png"
-      },
-      "en": {
-          appointment1: "images/2_EN.png",
-          appointment2: "images/3_EN.png",
-          appointment3: "images/4_EN.png",
-          appointment4: "images/5_EN.png"
-      }
-  };
+    // The Consultas content used to be five PNGs of text (images/2-5.png).
+    // It is now real HTML, so translating it means filling elements, not swapping images.
+    // The hero photo is the same picture in both languages, so it is not swapped either.
+    const c = translations[lang].consultations;
 
-  document.getElementById("appointment1").src = imageMappings[lang].appointment1;
-  document.getElementById("appointment2").src = imageMappings[lang].appointment2;
-  document.getElementById("appointment3").src = imageMappings[lang].appointment3;
-  document.getElementById("appointment4").src = imageMappings[lang].appointment4;
-  document.getElementById("formButton").innerText = translations[lang].formButton;
+    document.getElementById("consultas-intro-title").innerHTML = c.intro_title_html;
+    document.getElementById("consultas-intro-text").innerHTML = c.intro_text_html;
+
+    const cards = document.querySelectorAll("#info-cards .info-card");
+    c.cards.forEach((card, i) => {
+      if (!cards[i]) return;
+      cards[i].querySelector("h3").innerText = card.title;
+      cards[i].querySelector("p").innerHTML =
+        card.note ? `${card.text}<small>${card.note}</small>` : card.text;
+    });
+
+    document.getElementById("areas-title").innerText = c.areas_title;
+    const areasList = document.getElementById("areas-list");
+    areasList.innerHTML = "";
+    c.areas.forEach((area) => {
+      const li = document.createElement("li");
+      li.innerText = area;
+      areasList.appendChild(li);
+    });
+
+    document.getElementById("booking-title").innerText = c.booking_title;
+    const steps = document.getElementById("booking-steps");
+    steps.innerHTML = "";
+    c.booking_steps_html.forEach((step) => {
+      const li = document.createElement("li");
+      li.innerHTML = step;
+      steps.appendChild(li);
+    });
+
+    document.getElementById("formButton").innerText = translations[lang].formButton;
 
   // Termos de utilização
   document.getElementById("terms-title").innerText = translations[lang].terms.title;
   document.getElementById("terms-intro").innerText = translations[lang].terms.intro;
+
+  // Keep the document language in sync so screen readers use the right pronunciation.
+  document.documentElement.lang = lang;
+
+  // Lives in footer.html, which is fetched — guard in case that request failed.
+  const emergency = document.getElementById("footer-emergency");
+  if (emergency) emergency.innerText = translations[lang].footer.emergency_notice;
 
   document.getElementById("privacy-link").innerText = translations[lang].footer.privacy_policy;
   document.getElementById("terms-link").innerText = translations[lang].footer.terms_of_use;
@@ -129,7 +153,9 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
-fetch("footer.html")
+// Exposed as a promise so setLanguage() can wait for the footer DOM to exist
+// before writing the terms/privacy modal text into it.
+const footerReady = fetch("footer.html")
 .then(response => response.text())
 .then(data => {
   document.getElementById("footer-placeholder").innerHTML = data;
@@ -180,15 +206,16 @@ const hamburger = document.getElementById("hamburger");
 const mobileMenu = document.getElementById("mobileMenu");
 const overlay = document.getElementById("overlay");
 
-hamburger.addEventListener("click", () => {
+function openMobileMenu() {
   mobileMenu.classList.add("show");
   overlay.classList.add("show");
   mobileMenu.classList.remove("hidden");
   overlay.classList.remove("hidden");
   document.body.style.overflow = "hidden";
-});
+  hamburger.setAttribute("aria-expanded", "true");
+}
 
-overlay.addEventListener("click", () => {
+function closeMobileMenu() {
   mobileMenu.classList.remove("show");
   overlay.classList.remove("show");
   setTimeout(() => {
@@ -196,4 +223,15 @@ overlay.addEventListener("click", () => {
     overlay.classList.add("hidden");
   }, 300);
   document.body.style.overflow = "auto";
+  hamburger.setAttribute("aria-expanded", "false");
+}
+
+hamburger.addEventListener("click", openMobileMenu);
+overlay.addEventListener("click", closeMobileMenu);
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && mobileMenu.classList.contains("show")) {
+    closeMobileMenu();
+    hamburger.focus();
+  }
 });

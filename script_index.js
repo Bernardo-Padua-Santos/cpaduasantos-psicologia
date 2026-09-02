@@ -21,9 +21,11 @@ function updateTestimonial(index) {
 document.addEventListener("DOMContentLoaded", () => {
   let translations = {};
 
-  fetch("translations.json")
-    .then((response) => response.json())
-    .then((data) => {
+  Promise.all([
+    fetch("translations.json").then((response) => response.json()),
+    footerReady
+  ])
+    .then(([data]) => {
       translations = data;
       setLanguage(localStorage.getItem('lang'));
     })
@@ -64,7 +66,9 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     };
 
-    document.getElementById("missionImage").src = imageMappings[current_language].mission;
+    const missionImage = document.getElementById("missionImage");
+    missionImage.src = imageMappings[current_language].mission;
+    missionImage.alt = translations[lang].alt.mission;
     document.getElementById("testimonials_title").innerText = translations[lang].testimonials_title;
 
     // Update testimonials array and render first one
@@ -75,6 +79,13 @@ document.addEventListener("DOMContentLoaded", () => {
     // Termos de utilização
     document.getElementById("terms-title").innerText = translations[lang].terms.title;
     document.getElementById("terms-intro").innerText = translations[lang].terms.intro;
+
+    // Keep the document language in sync so screen readers use the right pronunciation.
+    document.documentElement.lang = lang;
+
+    // Lives in footer.html, which is fetched — guard in case that request failed.
+    const emergency = document.getElementById("footer-emergency");
+    if (emergency) emergency.innerText = translations[lang].footer.emergency_notice;
 
     document.getElementById("privacy-link").innerText = translations[lang].footer.privacy_policy;
     document.getElementById("terms-link").innerText = translations[lang].footer.terms_of_use;
@@ -160,7 +171,9 @@ dots.forEach((dot) => {
   });
 });
 
-fetch("footer.html")
+// Exposed as a promise so setLanguage() can wait for the footer DOM to exist
+// before writing the terms/privacy modal text into it.
+const footerReady = fetch("footer.html")
   .then(response => response.text())
   .then(data => {
     document.getElementById("footer-placeholder").innerHTML = data;
@@ -209,15 +222,16 @@ fetch("footer.html")
   const mobileMenu = document.getElementById("mobileMenu");
   const overlay = document.getElementById("overlay");
 
-  hamburger.addEventListener("click", () => {
+  function openMobileMenu() {
     mobileMenu.classList.add("show");
     overlay.classList.add("show");
     mobileMenu.classList.remove("hidden");
     overlay.classList.remove("hidden");
     document.body.style.overflow = "hidden";
-  });
+    hamburger.setAttribute("aria-expanded", "true");
+  }
 
-  overlay.addEventListener("click", () => {
+  function closeMobileMenu() {
     mobileMenu.classList.remove("show");
     overlay.classList.remove("show");
     setTimeout(() => {
@@ -225,4 +239,15 @@ fetch("footer.html")
       overlay.classList.add("hidden");
     }, 300);
     document.body.style.overflow = "auto";
+    hamburger.setAttribute("aria-expanded", "false");
+  }
+
+  hamburger.addEventListener("click", openMobileMenu);
+  overlay.addEventListener("click", closeMobileMenu);
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && mobileMenu.classList.contains("show")) {
+      closeMobileMenu();
+      hamburger.focus();
+    }
   });
