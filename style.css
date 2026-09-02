@@ -386,7 +386,11 @@ footer {
   height: 500px; /* Adjust to fit your design */
   /* The overlay text is white and the video sits at z-index -1. Without a ground
      of its own, a blocked or slow-loading video leaves the headline and the
-     "Marcar agora" button as white-on-white. 5.46:1 against white. */
+     "Marcar agora" button as white-on-white. 5.46:1 against white.
+     z-index:0 makes this a stacking context, so the background paints inside it
+     and #background-video (z-index:-1) sits above the background rather than
+     behind the whole element -- without it the colour hides the video. */
+  z-index: 0;
   background-color: #8b5e5a;
   display: flex;
   flex-direction: column;
