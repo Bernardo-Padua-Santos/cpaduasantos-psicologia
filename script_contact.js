@@ -49,6 +49,10 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("contact-form-name-label").innerText = translations[lang].contacts.contact_form_name;
     document.getElementById("contact-form-email-label").innerText = translations[lang].contacts.contact_form_email;
     document.getElementById("contact-form-message-label").innerText = translations[lang].contacts.contact_form_message;
+
+    // Consent label carries a link, and the link target differs per language.
+    document.getElementById("contact-form-consent-label").innerHTML = translations[lang].contacts.contact_form_consent_html;
+    document.getElementById("contact-form-hint").innerText = translations[lang].contacts.contact_form_hint;
     document.getElementById("contact-form-submit").innerText = translations[lang].contacts.contact_form_submit;
 
     // Termos de utilização

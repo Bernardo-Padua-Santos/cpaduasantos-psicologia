@@ -112,7 +112,9 @@
             "contact_form_name": "Nome",
             "contact_form_email": "Email",
             "contact_form_message": "Mensagem",
-            "contact_form_submit": "Enviar"
+            "contact_form_submit": "Enviar",
+            "contact_form_consent_html": "Li e aceito a <a href=\"politica-de-privacidade.html\" target=\"_blank\" rel=\"noopener\">Política de Privacidade</a> e autorizo o tratamento dos meus dados para resposta a este contacto.",
+            "contact_form_hint": "Não precisa de partilhar detalhes clínicos neste formulário — basta indicar como posso ajudar. Falaremos com calma na primeira sessão."
         },
         "faqs": {
             "formButton": "formulário",
@@ -291,7 +293,9 @@
     "contact_form_name": "Name",
     "contact_form_email": "Email",
     "contact_form_message": "Message",
-    "contact_form_submit": "Send"
+    "contact_form_submit": "Send",
+    "contact_form_consent_html": "I have read and accept the <a href=\"privacy-policy.html\" target=\"_blank\" rel=\"noopener\">Privacy Policy</a> and consent to my data being processed in order to answer this enquiry.",
+    "contact_form_hint": "There is no need to share clinical details in this form — just let me know how I can help. We can talk properly in the first session."
   },
   "faqs": {
     "formButton": "form",

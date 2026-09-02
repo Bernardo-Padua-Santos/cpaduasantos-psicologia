@@ -21,6 +21,7 @@ header {
 
 .logo-img {
   max-height: 50px; /* Adjust as needed */
+  width: auto; /* let the width/height attrs set the ratio, not the width */
   margin-right: 10px;
 }
 
@@ -256,7 +257,10 @@ button {
   padding: 15px 30px;
   font-size: 18px;
   cursor: pointer;
-  background-color: #f4e9ea;
+  /* was #f4e9ea with white text: 1.19:1, the label was invisible. The contact
+     form submit is the only button that inherits this rule; every other one
+     overrides it, and they all use the primary rose. */
+  background-color: #a35d5d;
   color: white;
   border: none;
   border-radius: 5px;
@@ -264,7 +268,8 @@ button {
 }
 
 button:hover {
-  background-color: #2980b9;
+  /* was #2980b9, a bright blue left over from a template and off-palette */
+  background-color: #804848;
 }
 
 .testimonial-slider {
@@ -371,6 +376,10 @@ footer {
   position: relative;
   width: 100%;
   height: 500px; /* Adjust to fit your design */
+  /* The overlay text is white and the video sits at z-index -1. Without a ground
+     of its own, a blocked or slow-loading video leaves the headline and the
+     "Marcar agora" button as white-on-white. 5.46:1 against white. */
+  background-color: #8b5e5a;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -677,6 +686,7 @@ footer {
 
 .footer-logo {
   height: 40px;
+  width: auto;
   margin: 0 5px;
   vertical-align: middle;
 }
@@ -881,6 +891,7 @@ img {
 
   .logo-img {
     height: 36px;
+    width: auto;
   }
 
   .logo-text h1 {
@@ -1297,4 +1308,45 @@ textarea:focus-visible,
     width: 17px;
     height: 17px;
   }
+}
+
+/* === CONTACT FORM: CONSENT + DATA MINIMISATION === */
+
+.form-hint {
+  margin: -2px 0 4px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #6b5b53; /* 6.2:1 on the white form surface */
+}
+
+.form-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 4px 0 6px;
+}
+
+/* #contact-form input sets width:100% and outranks a plain class selector,
+   so the id has to appear here or the checkbox takes the whole row. */
+#contact-form .form-consent input[type="checkbox"] {
+  width: auto;
+  min-width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  padding: 0;
+  flex: 0 0 auto;
+  accent-color: #a35d5d;
+}
+
+#contact-form .form-consent label {
+  flex: 1 1 auto;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #3a3a3a;
+  text-align: left;
+}
+
+#contact-form .form-consent a {
+  color: #a35d5d;
 }
