@@ -1,0 +1,22 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/check_translations.py\"",
+            "timeout": 20,
+            "statusMessage": "Checking PT/EN translations"
+          },
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/check_sitemap.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
