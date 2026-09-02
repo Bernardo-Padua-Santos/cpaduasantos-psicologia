@@ -30,6 +30,14 @@ header {
   margin: 0;
 }
 
+/* The site name was a second <h1> on every page. It is a <p> now; these are
+   the exact metrics the browser gave the <h1>, so nothing moves. */
+.logo-text .site-name {
+  margin: 0;
+  font-size: 2em;
+  font-weight: bold;
+}
+
 /* Right-side container: navigation + language selector */
 .header-right {
   display: flex;
@@ -894,7 +902,8 @@ img {
     width: auto;
   }
 
-  .logo-text h1 {
+  .logo-text h1,
+  .logo-text .site-name {
     font-size: 1rem;
     margin: 0;
     line-height: 1.2;

@@ -1,4 +1,11 @@
-let lang = localStorage.getItem('lang') || 'pt';
+// Language precedence: ?lang= in the URL, then the visitor's stored choice,
+// then Portuguese. The URL parameter matters for search: translation happens
+// client-side, and a crawler arrives with empty localStorage, so without it
+// the English content has no address and is never indexed.
+const urlLang = new URLSearchParams(window.location.search).get('lang');
+let lang = (urlLang === 'pt' || urlLang === 'en')
+  ? urlLang
+  : (localStorage.getItem('lang') || 'pt');
 localStorage.setItem('lang', lang);
 
 let testimonials = []; // This will hold the array of testimonials from the JSON
