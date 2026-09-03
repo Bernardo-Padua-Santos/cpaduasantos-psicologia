@@ -21,12 +21,21 @@ header {
 
 .logo-img {
   max-height: 50px; /* Adjust as needed */
+  width: auto; /* let the width/height attrs set the ratio, not the width */
   margin-right: 10px;
 }
 
 .logo-text h1,
 .logo-text h4 {
   margin: 0;
+}
+
+/* The site name was a second <h1> on every page. It is a <p> now; these are
+   the exact metrics the browser gave the <h1>, so nothing moves. */
+.logo-text .site-name {
+  margin: 0;
+  font-size: 2em;
+  font-weight: bold;
 }
 
 /* Right-side container: navigation + language selector */
@@ -256,7 +265,11 @@ button {
   padding: 15px 30px;
   font-size: 18px;
   cursor: pointer;
-  background-color: #f4e9ea;
+  /* was #f4e9ea with white text: 1.19:1, the label was invisible. The contact
+     form and booking form submits are the only buttons that inherit this rule;
+     every other one
+     overrides it, and they all use the primary rose. */
+  background-color: #a35d5d;
   color: white;
   border: none;
   border-radius: 5px;
@@ -264,7 +277,8 @@ button {
 }
 
 button:hover {
-  background-color: #2980b9;
+  /* was #2980b9, a bright blue left over from a template and off-palette */
+  background-color: #804848;
 }
 
 .testimonial-slider {
@@ -371,6 +385,14 @@ footer {
   position: relative;
   width: 100%;
   height: 500px; /* Adjust to fit your design */
+  /* The overlay text is white and the video sits at z-index -1. Without a ground
+     of its own, a blocked or slow-loading video leaves the headline and the
+     "Marcar agora" button as white-on-white. 5.46:1 against white.
+     z-index:0 makes this a stacking context, so the background paints inside it
+     and #background-video (z-index:-1) sits above the background rather than
+     behind the whole element -- without it the colour hides the video. */
+  z-index: 0;
+  background-color: #8b5e5a;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -439,25 +461,7 @@ footer {
 }
 
 
-.container_appointment {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  margin-top: 40px;
-  margin-bottom: 60px;
-}
-
-#appointment4 {
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
-
 #formButton {
-  position: absolute;
-  bottom: 4em; /* scalable to image height */
-  left: 50%;
-  transform: translateX(-50%);
   background-color: #a35d5d;
   color: white;
   padding: 10px 25px;
@@ -472,18 +476,6 @@ footer {
 
 #formButton:hover {
   background-color: #804848;
-}
-
-@media (max-width: 768px) {
-  #formButton {
-    bottom: 2.5em;
-  }
-}
-
-@media (max-width: 480px) {
-  #formButton {
-    bottom: 2em;
-  }
 }
 
 
@@ -515,8 +507,9 @@ footer {
   margin-left: 20px;
 }
 
-/* Contact Form */
-#contact-form {
+/* Contact Form (shared with the booking form on marcacao.html) */
+#contact-form,
+#booking-form {
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -526,19 +519,27 @@ footer {
   box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
 }
 
-#contact-form label {
+#contact-form label,
+#booking-form label {
   font-weight: bold;
 }
 
 #contact-form input,
-#contact-form textarea {
+#contact-form textarea,
+#booking-form input,
+#booking-form textarea {
   width: 100%;
   padding: 8px;
   border: 1px solid #ddd;
   border-radius: 5px;
+  /* Form controls do not inherit the document font: without this the textarea
+     renders in the browser's monospace default and the inputs in Arial. */
+  font-family: inherit;
+  font-size: 1rem;
 }
 
-#contact-form textarea {
+#contact-form textarea,
+#booking-form textarea {
   height: 100px;
   resize: none;
 }
@@ -625,7 +626,6 @@ footer {
   font-size: 18px;
   font-weight: bold;
   border: none;
-  outline: none;
   cursor: pointer;
   text-align: left;
   border-radius: 5px;
@@ -708,6 +708,7 @@ footer {
 
 .footer-logo {
   height: 40px;
+  width: auto;
   margin: 0 5px;
   vertical-align: middle;
 }
@@ -824,6 +825,11 @@ img {
   color: #a35d5d;
   z-index: 1001;
   display: none;
+  /* reset the browser's default button chrome — visually identical to the old <div> */
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
 }
 
 .mobile-menu {
@@ -907,9 +913,11 @@ img {
 
   .logo-img {
     height: 36px;
+    width: auto;
   }
 
-  .logo-text h1 {
+  .logo-text h1,
+  .logo-text .site-name {
     font-size: 1rem;
     margin: 0;
     line-height: 1.2;
@@ -1028,5 +1036,508 @@ img {
     white-space: nowrap;
     border-radius: 4px;
     line-height: 1;
+  }
+}
+
+
+/* === ACCESSIBILITY UTILITIES === */
+
+/* Visible to screen readers, invisible on screen — used for form labels. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Keyboard focus indicator. Only shows for keyboard users, never on mouse click. */
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+.faq-question:focus-visible {
+  outline: 3px solid #a35d5d;
+  outline-offset: 2px;
+}
+
+/* Skip link: first tab stop, hidden until focused. */
+.skip-link {
+  position: absolute;
+  left: 8px;
+  top: -60px;
+  z-index: 2000;
+  background-color: #a35d5d;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 0 0 6px 6px;
+  text-decoration: none;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  transition: top 0.2s ease-in-out;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* === FOOTER: EMERGENCY SIGNPOSTING === */
+
+.footer-emergency {
+  max-width: 640px;
+  margin: 16px auto 0;
+  padding-top: 14px;
+  border-top: 1px solid #ddd0c4;
+  text-align: center;
+  font-size: 0.78rem;
+  line-height: 1.5;
+  /* #8b5e5a on #f4ece2 clears WCAG AA; #b57e79 would not */
+  color: #8b5e5a;
+}
+
+
+/* === CONSULTAS PAGE ===
+   Rebuilt from the text that used to be baked into images/2-5.png.
+   Colours sampled from those originals: heading rose #b98585 (3.11:1 on white —
+   clears AA for large text), step numerals #ae7272, card surface #f8f3f3. */
+
+.consultas-block {
+  max-width: 940px;
+  margin: 0 auto 60px;
+  padding: 0 20px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.consultas-intro {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.consultas-heading-mixed,
+.consultas-areas h2,
+.booking-card h2 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0 0 26px;
+  text-wrap: balance;
+}
+
+.consultas-heading-mixed {
+  color: #3a3a3a;
+}
+
+.consultas-heading-mixed .rose,
+.consultas-areas h2,
+.booking-card h2 {
+  color: #b98585;
+}
+
+.consultas-areas h2,
+.booking-card h2 {
+  text-align: center;
+}
+
+.consultas-intro p {
+  max-width: 780px;
+  margin: 0 auto;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #3a3a3a;
+}
+
+/* --- the five detail cards --- */
+
+.info-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+}
+
+.info-card {
+  /* style.css sets box-sizing on body only, and it does not inherit, so the
+     26/20px padding would otherwise be added outside the 258px basis and only
+     two cards would fit per row instead of three. */
+  box-sizing: border-box;
+  flex: 0 1 258px;
+  min-height: 258px;
+  background-color: #f8f3f3;
+  border-radius: 26px;
+  padding: 26px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.info-card h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #3a3a3a;
+}
+
+.info-card-icon {
+  height: 72px;
+  width: auto;
+  margin: 4px 0;
+}
+
+.info-card p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: #3a3a3a;
+}
+
+.info-card p small {
+  display: block;
+  font-size: 0.82rem;
+  margin-top: 2px;
+}
+
+/* --- áreas de intervenção --- */
+
+.areas-list {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 720px;
+}
+
+.areas-list li {
+  position: relative;
+  padding: 0 0 0 36px;
+  margin-bottom: 14px;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #3a3a3a;
+}
+
+.areas-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.15em;
+  width: 20px;
+  height: 20px;
+  background-image: url("images/bullet-rose.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+/* --- agende a sua consulta --- */
+
+.booking-card {
+  background-color: #f8f3f3;
+  border-radius: 40px;
+  padding: 40px 48px 48px;
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.booking-steps {
+  list-style: none;
+  counter-reset: booking-step;
+  margin: 0;
+  padding: 0;
+}
+
+.booking-steps li {
+  counter-increment: booking-step;
+  position: relative;
+  padding-left: 42px;
+  margin-bottom: 22px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #3a3a3a;
+}
+
+.booking-steps li::before {
+  content: counter(booking-step);
+  position: absolute;
+  left: 0;
+  top: -0.12em;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #ae7272;
+  line-height: 1;
+}
+
+.booking-cta {
+  display: block;
+  text-align: center;
+  margin-top: 34px;
+}
+
+@media (max-width: 768px) {
+  .consultas-heading-mixed,
+  .consultas-areas h2,
+  .booking-card h2 {
+    font-size: 1.45rem;
+  }
+
+  .booking-card {
+    padding: 30px 24px 36px;
+    border-radius: 28px;
+  }
+
+  .booking-steps li {
+    padding-left: 34px;
+  }
+
+  .booking-steps li::before {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .consultas-block {
+    margin-bottom: 44px;
+    padding: 0 16px;
+  }
+
+  .info-card {
+    flex: 1 1 100%;
+    min-height: 0;
+  }
+
+  .areas-list li {
+    padding-left: 30px;
+  }
+
+  .areas-list li::before {
+    width: 17px;
+    height: 17px;
+  }
+}
+
+/* === CONTACT FORM: CONSENT + DATA MINIMISATION === */
+
+.form-hint {
+  margin: -2px 0 4px;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #6b5b53; /* 6.2:1 on the white form surface */
+}
+
+.form-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 4px 0 6px;
+}
+
+/* #contact-form input sets width:100% and outranks a plain class selector,
+   so the id has to appear here or the checkbox takes the whole row. */
+#contact-form .form-consent input[type="checkbox"],
+#booking-form .form-consent input[type="checkbox"] {
+  width: auto;
+  min-width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  padding: 0;
+  flex: 0 0 auto;
+  accent-color: #a35d5d;
+}
+
+#contact-form .form-consent label,
+#booking-form .form-consent label {
+  flex: 1 1 auto;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #3a3a3a;
+  text-align: left;
+}
+
+#contact-form .form-consent a,
+#booking-form .form-consent a {
+  color: #a35d5d;
+}
+
+/* === BOOKING PAGE (marcacao.html) === */
+
+.booking-page {
+  max-width: 780px;
+  margin: 40px auto 80px;
+  padding: 0 20px;
+  font-family: 'Poppins', sans-serif;
+}
+
+.booking-page h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #b98585;
+  text-align: center;
+  margin: 0 0 18px;
+  text-wrap: balance;
+}
+
+#booking-intro {
+  max-width: 640px;
+  margin: 0 auto 14px;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #3a3a3a;
+  text-align: center;
+}
+
+.booking-summary {
+  margin: 0 0 30px;
+  font-size: 0.92rem;
+  color: #6b5b53; /* 6.2:1 on the #faf4ef page ground */
+  text-align: center;
+}
+
+/* The shared rule above sets gap:10px, which is right for three stacked inputs
+   and too tight for eight fields that each carry their own label and hint. */
+#booking-form {
+  gap: 18px;
+}
+
+/* One field is a label, its control, and an optional hint, stacked. Applies to
+   the radio groups too, which are <fieldset>s so the legend labels the group. */
+#booking-form .field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+/* .hidden alone is out-specified by the rule above, which left the guardian
+   field invisible but still occupying its full height. */
+#booking-form .field.hidden {
+  display: none;
+}
+
+#booking-form legend {
+  padding: 0;
+  margin-bottom: 2px;
+  font-weight: bold;
+}
+
+#booking-form .choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Same trap as the consent checkbox: the shared #booking-form input rule sets
+   width:100%, which would stretch each radio across the whole row. */
+#booking-form .choice input[type="radio"] {
+  width: auto;
+  min-width: 16px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  flex: 0 0 auto;
+  accent-color: #a35d5d;
+}
+
+#booking-form .choice label {
+  margin: 0;
+  font-weight: 400;
+}
+
+#booking-form .form-hint {
+  margin: 0;
+}
+
+.booking-next {
+  margin-top: 40px;
+  padding: 32px 36px 12px;
+  background-color: #f8f3f3;
+  border-radius: 28px;
+}
+
+.booking-next h2 {
+  margin: 0 0 22px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #b98585;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .booking-page {
+    margin: 24px auto 60px;
+  }
+
+  .booking-next {
+    padding: 26px 22px 8px;
+    border-radius: 22px;
+  }
+}
+
+/* === MISSION / LANGUAGES / VALUES (index.html) === */
+/* Replaces the two 940x505 PNGs of text, one per language. */
+
+.mission-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px 30px;
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.mission-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.mission-col h2 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #3a3a3a;
+  text-wrap: balance;
+}
+
+.mission-icon {
+  width: 64px;
+  height: 64px;
+  flex: none;
+}
+
+.mission-col p {
+  margin: 0;
+  max-width: 20rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #3a3a3a;
+}
+
+@media (max-width: 768px) {
+  .mission-grid {
+    grid-template-columns: 1fr;
+    gap: 34px;
   }
 }

@@ -10,6 +10,17 @@
         "online_consultations": "Consultas de Psicologia Online",
         "book_your_consultation": "Marque já a sua consulta!",
         "book_now": "Marcar agora",
+        "alt": {
+            "carolina": "Retrato de Carolina Pádua Santos"
+        },
+        "mission": {
+            "mission_title": "Missão",
+            "mission_text": "Promover a saúde mental e o bem-estar psicológico, proporcionando um ambiente seguro e acolhedor, onde cada pessoa se sinta compreendida e capaz de construir o seu próprio caminho",
+            "languages_title": "Idiomas",
+            "languages_text": "Consultas online em português e inglês",
+            "values_title": "Valores",
+            "values_text": "Empatia, aceitação, transparência, crescimento pessoal, confidencialidade, ética"
+        },
         "quotes": {
           "jung": "“Quem olha para fora sonha, quem olha para dentro desperta.”",
           "jung_author": "Carl Jung"
@@ -65,11 +76,75 @@
                 "license": "(Cédula Profissional nº 26083)"
             }
         },
+        "consultations": {
+            "intro_title_html": "<span class=\"rose\">Sem</span> complicações, <span class=\"rose\">sem</span> deslocações, com a <span class=\"rose\">mesma</span> eficácia",
+            "intro_text_html": "A <strong>consulta online</strong> é uma <strong>alternativa segura, eficaz e confortável</strong> para quem procura apoio psicológico sem os desafios das deslocações. Com um funcionamento semelhante ao da consulta presencial, o <strong>acompanhamento online segue todas as diretrizes da prática clínica</strong>, garantindo um processo terapêutico de qualidade e sem comprometer os resultados.",
+            "cards": [
+                { "title": "Público-alvo", "text": "Adolescentes e Adultos" },
+                { "title": "Custo", "text": "45€ (valor com IVA incluído)" },
+                { "title": "Duração", "text": "50 minutos" },
+                { "title": "Plataforma", "text": "Google Meet ou Microsoft Teams" },
+                { "title": "Horários flexíveis", "text": "2ª feira a sábado", "note": "mediante disponibilidade" }
+            ],
+            "areas_title": "Áreas de intervenção",
+            "areas": [
+                "Ansiedade",
+                "Depressão",
+                "Autoestima",
+                "Comunicação",
+                "Mudanças de vida",
+                "Desenvolvimento pessoal",
+                "Burnout",
+                "Perturbações do sono",
+                "Perturbações do comportamento alimentar",
+                "Relacionamentos interpessoais, amorosos e familiares",
+                "Psicologia Perinatal (saúde mental na gravidez e pós-parto)",
+                "Aconselhamento parental",
+                "Perturbações do neurodesenvolvimento",
+                "Gestão e autorregulação de emoções",
+                "Medos e fobias",
+                "Adaptação a doenças crónicas"
+            ],
+            "booking_title": "Agende a sua consulta!",
+            "booking_steps_html": [
+                "<strong>Preencha o formulário</strong>, indicando a sua disponibilidade.",
+                "<strong>Receberá um e-mail</strong> para agendamento da consulta.",
+                "<strong>Após confirmação do agendamento</strong>, serão enviados os dados para pagamento.",
+                "<strong>O pagamento deve ser efetuado</strong> por transferência bancária até 24 horas antes da consulta, para garantir a reserva da vaga.",
+                "<strong>Após a confirmação do pagamento</strong>, receberá por e-mail o link de acesso à sessão."
+            ]
+        },
+        "booking": {
+            "page_title": "Marcar consulta",
+            "intro": "As consultas realizam-se por videochamada. Preencha os campos abaixo com a sua disponibilidade e entrarei em contacto por e-mail com uma proposta de agendamento.",
+            "summary": "45€ (IVA incluído) · 50 minutos · Google Meet ou Microsoft Teams · 2ª feira a sábado",
+            "name": "Nome (primeiro e último)",
+            "email": "E-mail",
+            "age": "Idade",
+            "age_hint": "Se tiver menos de 18 anos, a marcação tem de ser feita por um dos pais ou pelo/a representante legal.",
+            "guardian": "Nome do/a representante legal",
+            "guardian_hint": "Este campo aparece porque indicou uma idade inferior a 18 anos. O consentimento para o acompanhamento é confirmado antes da primeira sessão.",
+            "availability": "Disponibilidade de horários (dias e horas preferenciais)",
+            "availability_placeholder": "Por exemplo: terças e quintas depois das 18h, ou sábados de manhã.",
+            "platform": "Plataforma preferencial",
+            "platform_teams": "Microsoft Teams",
+            "platform_meet": "Google Meet",
+            "language": "Idioma da consulta",
+            "language_pt": "Português",
+            "language_en": "Inglês",
+            "no_reason_notice": "Não lhe peço aqui o motivo da consulta. Falaremos com calma na primeira sessão, que é o lugar certo para isso.",
+            "consent_html": "Li e aceito a <a href=\"politica-de-privacidade.html\" target=\"_blank\" rel=\"noopener\">Política de Privacidade</a> e autorizo o tratamento dos meus dados para marcação desta consulta.",
+            "submit": "Enviar pedido de marcação",
+            "steps_title": "O que acontece a seguir"
+        },
         "contacts": {
             "contact_description": "Para mais informações ou esclarecimento de dúvidas, não hesite em entrar em contacto:",
             "contact_form_name": "Nome",
+            "contact_form_email": "Email",
             "contact_form_message": "Mensagem",
-            "contact_form_submit": "Enviar"
+            "contact_form_submit": "Enviar",
+            "contact_form_consent_html": "Li e aceito a <a href=\"politica-de-privacidade.html\" target=\"_blank\" rel=\"noopener\">Política de Privacidade</a> e autorizo o tratamento dos meus dados para resposta a este contacto.",
+            "contact_form_hint": "Não precisa de partilhar detalhes clínicos neste formulário — basta indicar como posso ajudar. Falaremos com calma na primeira sessão."
         },
         "faqs": {
             "formButton": "formulário",
@@ -115,7 +190,8 @@
       },
       "footer": {
           "privacy_policy": "Política de Privacidade",
-          "terms_of_use": "Termos de Utilização"
+          "terms_of_use": "Termos de Utilização",
+          "emergency_notice": "Este site não presta apoio em situações de emergência. Se precisa de ajuda imediata, contacte o SNS 24 (808 24 24 24), o 112, ou a SOS Voz Amiga (213 544 545)."
       },
     "privacy": {
       "title": "Política de Privacidade",
@@ -145,6 +221,17 @@
     "online_consultations": "Online Psychological Consultations",
     "book_your_consultation": "Book your consultation now!",
     "book_now": "Book Now",
+    "alt": {
+      "carolina": "Portrait of Carolina Pádua Santos"
+    },
+    "mission": {
+      "mission_title": "Mission",
+      "mission_text": "Promote mental health and psychological well-being by providing a safe and welcoming environment where each individual feels understood and capable of building their own path",
+      "languages_title": "Languages",
+      "languages_text": "Online consultations in Portuguese and English",
+      "values_title": "Values",
+      "values_text": "Empathy, acceptance, transparency, personal growth, confidentiality, ethics"
+    },
     "quotes": {
       "jung": "“Who looks outside dreams, who looks inside awakes.”",
       "jung_author": "Carl Jung"
@@ -200,11 +287,75 @@
                 "license": "(Professional License No. 26083)"
             }
   },
+    "consultations": {
+      "intro_title_html": "<span class=\"rose\">No</span> hassle, <span class=\"rose\">no</span> travel, <span class=\"rose\">just as</span> effective",
+      "intro_text_html": "<strong>Online therapy</strong> is a <strong>safe, effective, and comfortable alternative</strong> for those seeking psychological support without the challenges of commuting. With a structure similar to in-person sessions, <strong>online therapy follows all clinical practice guidelines</strong>, ensuring a high-quality therapeutic process with no compromise on results.",
+      "cards": [
+        { "title": "Target", "text": "Adolescents and Adults" },
+        { "title": "Cost", "text": "45€ (VAT included)" },
+        { "title": "Duration", "text": "50 minutes" },
+        { "title": "Platform", "text": "Google Meet or Microsoft Teams" },
+        { "title": "Flexible scheduling", "text": "Monday to Saturday", "note": "subject to availability" }
+      ],
+      "areas_title": "Fields of intervention",
+      "areas": [
+        "Anxiety",
+        "Depression",
+        "Self-esteem",
+        "Communication",
+        "Life transitions",
+        "Self-Development",
+        "Burnout",
+        "Sleep disorders",
+        "Eating disorders",
+        "Interpersonal, romantic, and family relationships",
+        "Perinatal Psychology (mental health during pregnancy and postpartum)",
+        "Parental counseling",
+        "Neurodevelopmental disorders",
+        "Emotion management and self-regulation",
+        "Fears and phobias",
+        "Adaptation to chronic illnesses"
+      ],
+      "booking_title": "Book your consultation!",
+      "booking_steps_html": [
+        "<strong>Fill out the form</strong>, indicating your availability.",
+        "<strong>You will receive an e-mail</strong> to schedule your consultation.",
+        "<strong>Once the consultation is confirmed</strong>, payment details will be sent.",
+        "<strong>Payment must be made</strong> via bank transfer at least 24 hours before the session to ensure the appointment reservation.",
+        "<strong>After payment is confirmed</strong>, you will receive an email with the video call access link."
+      ]
+    },
+  "booking": {
+    "page_title": "Book an appointment",
+    "intro": "Sessions take place by video call. Fill in your availability below and I will email you with a proposed time.",
+    "summary": "€45 (VAT included) · 50 minutes · Google Meet or Microsoft Teams · Monday to Saturday",
+    "name": "First name and surname",
+    "email": "Email",
+    "age": "Age",
+    "age_hint": "If you are under 18, the booking must be made by a parent or legal guardian.",
+    "guardian": "Parent or legal guardian's name",
+    "guardian_hint": "This field appears because the age entered is under 18. Consent for the sessions is confirmed before the first appointment.",
+    "availability": "Availability (preferred days and times)",
+    "availability_placeholder": "For example: Tuesdays and Thursdays after 6pm, or Saturday mornings.",
+    "platform": "Preferred platform",
+    "platform_teams": "Microsoft Teams",
+    "platform_meet": "Google Meet",
+    "language": "Language of the session",
+    "language_pt": "Portuguese",
+    "language_en": "English",
+    "no_reason_notice": "I am not asking your reason for booking here. We will talk about it in the first session, which is the right place for it.",
+    "consent_html": "I have read and accept the <a href=\"privacy-policy.html\" target=\"_blank\" rel=\"noopener\">Privacy Policy</a> and consent to my data being processed in order to arrange this appointment.",
+    "submit": "Send booking request",
+    "steps_title": "What happens next"
+  },
   "contacts": {
     "contact_description": "For more information or any questions, feel free to get in touch:",
     "contact_form_name": "Name",
+    "contact_form_email": "Email",
     "contact_form_message": "Message",
-    "contact_form_submit": "Send"
+    "contact_form_submit": "Send",
+    "contact_form_consent_html": "I have read and accept the <a href=\"privacy-policy.html\" target=\"_blank\" rel=\"noopener\">Privacy Policy</a> and consent to my data being processed in order to answer this enquiry.",
+    "contact_form_hint": "There is no need to share clinical details in this form — just let me know how I can help. We can talk properly in the first session."
   },
   "faqs": {
     "formButton": "form",
@@ -250,7 +401,8 @@
   },
   "footer": {
     "privacy_policy": "Privacy Policy",
-    "terms_of_use": "Terms of Use"
+    "terms_of_use": "Terms of Use",
+    "emergency_notice": "This website does not provide emergency support. If you need immediate help, contact SNS 24 (808 24 24 24), 112, or SOS Voz Amiga (213 544 545)."
   },
   "privacy": {
     "title": "Privacy Policy",

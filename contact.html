@@ -1,10 +1,31 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contacto | Psicóloga Carolina Pádua Santos</title>
     <meta name="description" content="Entre em contacto com a Psicóloga Carolina Pádua Santos para agendar a sua consulta de psicologia ou esclarecer dúvidas.">
+    <link rel="canonical" href="https://www.carolinasantos-psicologia.com/contact.html">
+    <link rel="alternate" hreflang="pt-PT" href="https://www.carolinasantos-psicologia.com/contact.html">
+    <link rel="alternate" hreflang="en" href="https://www.carolinasantos-psicologia.com/contact.html?lang=en">
+    <link rel="alternate" hreflang="x-default" href="https://www.carolinasantos-psicologia.com/contact.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Carolina Pádua Santos — Psicóloga Clínica">
+    <meta property="og:locale" content="pt_PT">
+    <meta property="og:locale:alternate" content="en_GB">
+    <meta property="og:title" content="Contacto | Psicóloga Carolina Pádua Santos">
+    <meta property="og:description" content="Entre em contacto para agendar a sua consulta de psicologia online ou esclarecer dúvidas.">
+    <meta property="og:url" content="https://www.carolinasantos-psicologia.com/contact.html">
+    <meta property="og:image" content="https://www.carolinasantos-psicologia.com/images/og-card.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Carolina Pádua Santos, Psicóloga Clínica — consultas de psicologia online">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Contacto | Psicóloga Carolina Pádua Santos">
+    <meta name="twitter:description" content="Entre em contacto para agendar a sua consulta de psicologia online ou esclarecer dúvidas.">
+    <meta name="twitter:image" content="https://www.carolinasantos-psicologia.com/images/og-card.jpg">
+
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -15,29 +36,38 @@
     <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
     <link rel="manifest" href="/site.webmanifest">    
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Carolina Pádua Santos",
-        "url": "https://www.carolinasantos-psicologia.com",
-        "image": "https://www.carolinasantos-psicologia.com/favicon.ico",
-        "jobTitle": "Psicóloga Clínica"
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "url": "https://www.carolinasantos-psicologia.com/contact.html",
+      "name": "Contacto",
+      "inLanguage": "pt-PT",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://www.carolinasantos-psicologia.com/#website",
+        "name": "Carolina Pádua Santos — Psicóloga Clínica",
+        "url": "https://www.carolinasantos-psicologia.com/"
+      },
+      "about": {
+        "@id": "https://www.carolinasantos-psicologia.com/#practice"
       }
+    }
     </script>
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Saltar para o conteúdo</a>
   <header>
     <div class="logo">
       <a href="index.html">
-        <img src="images/logo.png" alt="Logo Carolina" class="logo-img">
+        <img src="images/logo.png" alt="Carolina Pádua Santos, Psicóloga Clínica" class="logo-img" width="100" height="100">
       </a>
       <div class="logo-text">
-        <h1>Carolina Pádua Santos</h1>
+        <p class="site-name">Carolina Pádua Santos</p>
         <h4 id="subtitle">Psicóloga Clínica</h4>
       </div>
     </div>
 
-    <div class="hamburger" id="hamburger">☰</div>
+    <button class="hamburger" id="hamburger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">☰</button>
 
     <div class="header-right desktop-nav">
       <nav>
@@ -49,7 +79,7 @@
           <li><a id="menu-contacts" href="contact.html">Contactos</a></li>
         </ul>
       </nav>
-      <select id="lang-switch">
+      <select id="lang-switch" aria-label="Idioma / Language">
         <option value="pt">Português</option>
         <option value="en">English</option>
       </select>
@@ -64,7 +94,7 @@
       <li><a id="menu-faq-mobile" href="faqs.html">FAQs</a></li>
       <li><a id="menu-contacts-mobile" href="contact.html">Contactos</a></li>
       <li>
-        <select id="lang-switch-mobile">
+        <select id="lang-switch-mobile" aria-label="Idioma / Language">
           <option value="pt">Português</option>
           <option value="en">English</option>
         </select>
@@ -73,7 +103,8 @@
   </div>
   <div class="overlay hidden" id="overlay"></div>
 
-  <main>
+  <main id="main-content">
+      <h1 class="visually-hidden" id="contact-title">Contactos</h1>
       <p id="contact-description">
         Para mais informações ou esclarecimento de dúvidas, não hesite em entrar em contacto: 
       </p>
@@ -84,9 +115,20 @@
         <input type="hidden" name="lang" id="form-lang">
 
       
-        <input id="contact-form-name" type="text" name="name" placeholder="Nome" required>
-        <input type="email" name="email" placeholder="Email" required>
-        <textarea id="contact-form-message" name="message" placeholder="Mensagem" required></textarea>
+        <label class="visually-hidden" for="contact-form-name" id="contact-form-name-label">Nome</label>
+        <input id="contact-form-name" type="text" name="name" placeholder="Nome" autocomplete="name" required>
+
+        <label class="visually-hidden" for="contact-form-email" id="contact-form-email-label">Email</label>
+        <input id="contact-form-email" type="email" name="email" placeholder="Email" autocomplete="email" required>
+
+        <label class="visually-hidden" for="contact-form-message" id="contact-form-message-label">Mensagem</label>
+        <textarea id="contact-form-message" name="message" placeholder="Mensagem" aria-describedby="contact-form-hint" required></textarea>
+        <p class="form-hint" id="contact-form-hint">Não precisa de partilhar detalhes clínicos neste formulário — basta indicar como posso ajudar. Falaremos com calma na primeira sessão.</p>
+
+        <div class="form-consent">
+          <input type="checkbox" id="contact-form-consent" name="consent" value="sim" required>
+          <label for="contact-form-consent" id="contact-form-consent-label">Li e aceito a <a href="politica-de-privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a> e autorizo o tratamento dos meus dados para resposta a este contacto.</label>
+        </div>
       
         <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
       
@@ -262,35 +304,63 @@
         link.href = t.linkHref;
       }
     
+      const COOKIE_KEY = "cookies_consent";
+      const EXPIRY_DAYS_REJECTED = 1;
+      const EXPIRY_DAYS_ACCEPTED = 365;
+
       function showCookieModal() {
-        const modal = document.getElementById("cookie-modal");
-        modal.classList.add("show");
+        document.getElementById("cookie-modal").classList.add("show");
       }
-    
+
       function hideCookieModal() {
-        const modal = document.getElementById("cookie-modal");
-        modal.style.display = "none";
+        document.getElementById("cookie-modal").style.display = "none";
       }
-    
+
+      function readConsent() {
+        try {
+          return JSON.parse(localStorage.getItem(COOKIE_KEY));
+        } catch (e) {
+          return null; // corrupt value: treat it as no decision and ask again
+        }
+      }
+
+      function hasConsentExpired() {
+        const data = readConsent();
+        if (!data) return true;
+        return Date.now() > data.expires;
+      }
+
+      function saveConsent(value) {
+        const expiryDays = value ? EXPIRY_DAYS_ACCEPTED : EXPIRY_DAYS_REJECTED;
+        const expiry = Date.now() + expiryDays * 24 * 60 * 60 * 1000;
+        localStorage.setItem(COOKIE_KEY, JSON.stringify({ value, expires: expiry }));
+      }
+
       document.addEventListener("DOMContentLoaded", () => {
         const lang = document.getElementById("lang-switch")?.value || navigator.language.slice(0, 2);
         setCookieModalLanguage(lang);
-    
-        if (!localStorage.getItem("cookies_accepted")) {
+
+        const consent = readConsent();
+        if (hasConsentExpired()) {
           showCookieModal();
+        } else if (consent && consent.value) {
+          // Consent is still valid from an earlier visit. Without this branch the
+          // tag only ever loaded in the session where Accept was clicked, so a
+          // returning visitor who had accepted was never counted.
+          loadAnalytics();
         }
-    
+
         document.getElementById("cookie-accept").onclick = () => {
-          localStorage.setItem("cookies_accepted", "true");
+          saveConsent(true);
           hideCookieModal();
           loadAnalytics();
         };
-    
+
         document.getElementById("cookie-deny").onclick = () => {
-          localStorage.setItem("cookies_accepted", "false");
+          saveConsent(false);
           hideCookieModal();
         };
-    
+
         document.getElementById("lang-switch")?.addEventListener("change", (e) => {
           setCookieModalLanguage(e.target.value);
         });

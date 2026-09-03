@@ -1,0 +1,16 @@
+# Personal Claude Code overrides (project settings.json IS committed, so the
+# hooks and skills are shared; this file is for machine-specific tweaks).
+.claude/settings.local.json
+
+# Playwright MCP pulls a browser and node modules on first use.
+node_modules/
+.cache/
+ms-playwright/
+
+# Editor and OS noise
+.DS_Store
+*~
+Thumbs.db
+*.swp
+.idea/
+.vscode/
