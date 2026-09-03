@@ -64,18 +64,14 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("quote-jung").innerText = translations[lang].quotes.jung;
     document.getElementById("quote-jung-author").innerText = `${translations[lang].quotes.jung_author}`;
 
-    const imageMappings = {
-      "pt": {
-        mission: "images/CastanhoMontagemFotografiaClássicaPublicaçãoFacebook.png",
-      },
-      "en": {
-        mission: "images/mission_english.png"
-      }
-    };
-
-    const missionImage = document.getElementById("missionImage");
-    missionImage.src = imageMappings[current_language].mission;
-    missionImage.alt = translations[lang].alt.mission;
+    // Mission / Languages / Values used to be one PNG per language, swapped here.
+    // It is real text now, so it is assigned like every other string on the site.
+    document.getElementById("mission-title").innerText = translations[lang].mission.mission_title;
+    document.getElementById("mission-text").innerText = translations[lang].mission.mission_text;
+    document.getElementById("languages-title").innerText = translations[lang].mission.languages_title;
+    document.getElementById("languages-text").innerText = translations[lang].mission.languages_text;
+    document.getElementById("values-title").innerText = translations[lang].mission.values_title;
+    document.getElementById("values-text").innerText = translations[lang].mission.values_text;
     document.getElementById("testimonials_title").innerText = translations[lang].testimonials_title;
 
     // Update testimonials array and render first one

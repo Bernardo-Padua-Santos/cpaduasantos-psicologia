@@ -40,6 +40,7 @@ Each content page owns exactly one script, named after it, loaded at the bottom 
 | `consultas.html` | `script_consultations.js` |
 | `faqs.html` | `script_faqs.js` |
 | `contact.html` | `script_contact.js` |
+| `marcacao.html` | `script_marcacao.js` |
 
 Note the naming is inconsistent (`consultas.html` → `script_consultations.js`). The scripts do not
 share a module; each one re-implements the same lifecycle independently.
@@ -73,18 +74,18 @@ Some content is generated rather than assigned: `terms.items` and `privacy.items
 split on `:` or `\n` to build `<li>`/`<div>` markup, and email addresses and the site URL are
 regex-replaced into `<a>` tags. Changing punctuation in those strings changes the rendered structure.
 
-Language-dependent **images** are not in `translations.json`; they live in an `imageMappings` object
-inside the page script (see `script_index.js`, `missionImage`).
-
-**Never publish copy as an image.** `consultas.html` was once five PNGs of text — invisible to search
-and to screen readers. It is real HTML now. The homepage `missionImage` is the last remaining case.
+**Never publish copy as an image.** `consultas.html` was once five PNGs of text and the homepage
+mission/languages/values block was one PNG per language — invisible to search and to screen readers,
+and needing a language swap in JS to work at all. Both are real HTML now, and no `imageMappings`
+object survives. There are no text-in-image cases left; do not reintroduce one.
 
 ### Shared chrome, duplicated by hand
 
-- **Header/nav** is copy-pasted verbatim into all five content pages, in two variants — a desktop
+- **Header/nav** is copy-pasted verbatim into all six content pages, in two variants — a desktop
   `<nav>` and a `#mobileMenu` — each with its own set of ids (`menu-home` and `menu-home-mobile`,
   `lang-switch` and `lang-switch-mobile`). Both switchers are kept in sync manually in JS. Any nav
-  change must be applied to all five pages, in both variants.
+  change must be applied to all six pages, in both variants. Note `marcacao.html` is deliberately
+  *not* in the nav — a sixth item risks the 900px breakpoint, and three CTAs already point to it.
 - **Footer** is the one genuinely shared fragment: `footer.html` is `fetch()`ed into
   `#footer-placeholder` by each page script, which then wires up the terms and privacy modals. Those
   modals live in `footer.html`, so each script exposes the fetch as `footerReady` and waits on
@@ -93,8 +94,16 @@ and to screen readers. It is real HTML now. The homepage `missionImage` is the l
 - **Cookie consent + Google Analytics** is a ~200-line block (`<style>` + markup + `<script>`)
   duplicated inline near the bottom of each content page, with its own private `translations` object
   shadowing the JSON-based one. Analytics (`G-XJK0P10XGP`) is loaded *only* after explicit consent;
-  consent is stored in `localStorage` under `cookies_consent` with an expiry — 365 days if accepted,
-  1 day if declined. Edits here must be replicated across all five pages.
+  consent is stored in `localStorage` under `cookies_consent` as `{value, expires}` — 365 days if
+  accepted, 1 day if declined. Edits here must be replicated across all six pages: the script half
+  is byte-identical on every page and should stay that way (verify with a hash, not by eye).
+
+  Two bugs lived here and must not come back. `index.html` used `cookies_consent` while the other
+  five used a bare `cookies_accepted` flag, so consent never carried between pages and the banner
+  reappeared on nearly every navigation. And no page called `loadAnalytics()` for a visitor whose
+  consent was already stored, so the tag fired only in the session where Accept was clicked and
+  every return visit went uncounted. The current block reads consent through `readConsent()`, which
+  swallows a corrupt value instead of throwing, and loads analytics on the stored-consent path.
 
 ### Forms and external services
 
@@ -102,8 +111,16 @@ and to screen readers. It is real HTML now. The homepage `missionImage` is the l
   hidden fields: `lang` (read from whichever language `<select>` is currently visible) and `redirect`,
   an absolute URL to `afterContact.html?lang=…`. The redirect is hard-coded to the production domain,
   so submitting from localhost bounces to the live site.
-- Booking goes to an external Google Form (`https://forms.gle/BuqVzcLLwpvBvoFv8`), referenced from
-  `index.html`, `consultas.html` and `faqs.html`.
+- Booking is `marcacao.html`, linked from `index.html`, `consultas.html` and `faqs.html`. It posts to
+  the same web3forms key as the contact form — deliberately, so the site does not gain a second
+  processor — and redirects to `afterContact.html?lang=…&type=booking`, which switches the thank-you
+  copy between an enquiry and a booking request. It replaced an external Google Form, which had been
+  handing Google a referrer identifying everyone who was booking a psychology appointment.
+- The booking form does **not** ask the reason for the appointment. That was the one field collecting
+  health data by content; it is discussed in the first session instead. Do not add it back without
+  reading the privacy policy's processor position first.
+- An age under 18 reveals a required guardian field. `required` is toggled with visibility — a hidden
+  required control blocks submission and cannot be focused to explain why.
 
 ### SEO
 

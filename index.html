@@ -168,11 +168,57 @@
       </a>
         
     </div>
-    <div class="container" margin="auto">
-        <div class="test_image" id="testImage" margin="auto">
-            <img id="missionImage" src="images/CastanhoMontagemFotografiaClássicaPublicaçãoFacebook.png" alt="Missão, idiomas e valores: promover a saúde mental e o bem-estar psicológico, consultas online em português e inglês, com empatia, aceitação, transparência, crescimento pessoal, confidencialidade e ética." width="940" height="505" loading="lazy" decoding="async">
-
+    <div class="container">
+      <!-- Was two 940x505 PNGs of text, one per language. The icons are inline SVG
+           so they scale and follow the palette; the copy is real text, indexable
+           and readable by a screen reader, and it comes from translations.json. -->
+      <section class="mission-grid">
+        <div class="mission-col">
+          <h2 id="mission-title">Missão</h2>
+          <svg class="mission-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <circle cx="30" cy="36" r="19" fill="#e0c3c3"/>
+            <circle cx="30" cy="36" r="13" fill="#fdf9f7"/>
+            <circle cx="30" cy="36" r="8" fill="#c08a8a"/>
+            <circle cx="30" cy="36" r="3.4" fill="#fdf9f7"/>
+            <path d="M30 36 L51 15" stroke="#8b5e5a" stroke-width="3" stroke-linecap="round"/>
+            <path d="M45 10 L56 9 L55 20 Z" fill="#a35d5d"/>
+          </svg>
+          <p id="mission-text">Promover a saúde mental e o bem-estar psicológico, proporcionando um ambiente seguro e acolhedor, onde cada pessoa se sinta compreendida e capaz de construir o seu próprio caminho</p>
         </div>
+
+        <div class="mission-col">
+          <h2 id="languages-title">Idiomas</h2>
+          <svg class="mission-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <path d="M12 12 h22 a7 7 0 0 1 7 7 v10 a7 7 0 0 1 -7 7 h-12 l-9 8 v-8 h-1 a7 7 0 0 1 -7 -7 v-10 a7 7 0 0 1 7 -7 z" fill="#e0c3c3"/>
+            <circle cx="17" cy="24" r="2" fill="#fdf9f7"/>
+            <circle cx="24" cy="24" r="2" fill="#fdf9f7"/>
+            <circle cx="31" cy="24" r="2" fill="#fdf9f7"/>
+            <path d="M32 28 h18 a7 7 0 0 1 7 7 v9 a7 7 0 0 1 -7 7 h-6 l-9 8 v-8 h-3 a7 7 0 0 1 -7 -7 v-9 a7 7 0 0 1 7 -7 z" fill="#a35d5d"/>
+            <circle cx="36" cy="39.5" r="2" fill="#fdf9f7"/>
+            <circle cx="43" cy="39.5" r="2" fill="#fdf9f7"/>
+            <circle cx="50" cy="39.5" r="2" fill="#fdf9f7"/>
+          </svg>
+          <p id="languages-text">Consultas online em português e inglês</p>
+        </div>
+
+        <div class="mission-col">
+          <h2 id="values-title">Valores</h2>
+          <svg class="mission-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <defs>
+              <clipPath id="values-heart">
+                <path d="M32 55 C30 53 6 39 6 24 C6 15 12.5 9 20 9 C25.5 9 29.8 12.4 32 16.4 C34.2 12.4 38.5 9 44 9 C51.5 9 58 15 58 24 C58 39 34 53 32 55 Z"/>
+              </clipPath>
+            </defs>
+            <g clip-path="url(#values-heart)">
+              <rect x="0" y="0" width="64" height="64" fill="#c9a0a0"/>
+              <!-- The two halves meet on an interlocking seam rather than a straight
+                   split, so the heart reads as two parts joined. -->
+              <path d="M32 0 C26 15 40 21 34 33 C28 45 40 53 36 64 L64 64 L64 0 Z" fill="#a35d5d"/>
+            </g>
+          </svg>
+          <p id="values-text">Empatia, aceitação, transparência, crescimento pessoal, confidencialidade, ética</p>
+        </div>
+      </section>
     </div>
     <section class="quote-section">
       <div class="quote-container">
@@ -340,10 +386,6 @@
         }
       };
     
-      const COOKIE_KEY = "cookies_consent";
-      const EXPIRY_DAYS_REJECTED = 1;
-      const EXPIRY_DAYS_ACCEPTED = 365;
-    
       function setCookieModalLanguage(lang) {
         const t = translations[lang] || translations.pt;
         document.getElementById("cookie-text").innerText = t.text;
@@ -354,46 +396,63 @@
         link.href = t.linkHref;
       }
     
+      const COOKIE_KEY = "cookies_consent";
+      const EXPIRY_DAYS_REJECTED = 1;
+      const EXPIRY_DAYS_ACCEPTED = 365;
+
       function showCookieModal() {
         document.getElementById("cookie-modal").classList.add("show");
       }
-    
+
       function hideCookieModal() {
         document.getElementById("cookie-modal").style.display = "none";
       }
-    
-      function hasConsentExpired() {
-        const data = JSON.parse(localStorage.getItem(COOKIE_KEY));
-        if (!data) return true;
-        const now = Date.now();
-        return now > data.expires;
+
+      function readConsent() {
+        try {
+          return JSON.parse(localStorage.getItem(COOKIE_KEY));
+        } catch (e) {
+          return null; // corrupt value: treat it as no decision and ask again
+        }
       }
-    
+
+      function hasConsentExpired() {
+        const data = readConsent();
+        if (!data) return true;
+        return Date.now() > data.expires;
+      }
+
       function saveConsent(value) {
         const expiryDays = value ? EXPIRY_DAYS_ACCEPTED : EXPIRY_DAYS_REJECTED;
         const expiry = Date.now() + expiryDays * 24 * 60 * 60 * 1000;
         localStorage.setItem(COOKIE_KEY, JSON.stringify({ value, expires: expiry }));
       }
-    
+
       document.addEventListener("DOMContentLoaded", () => {
         const lang = document.getElementById("lang-switch")?.value || navigator.language.slice(0, 2);
         setCookieModalLanguage(lang);
-    
+
+        const consent = readConsent();
         if (hasConsentExpired()) {
           showCookieModal();
+        } else if (consent && consent.value) {
+          // Consent is still valid from an earlier visit. Without this branch the
+          // tag only ever loaded in the session where Accept was clicked, so a
+          // returning visitor who had accepted was never counted.
+          loadAnalytics();
         }
-    
+
         document.getElementById("cookie-accept").onclick = () => {
           saveConsent(true);
           hideCookieModal();
           loadAnalytics();
         };
-    
+
         document.getElementById("cookie-deny").onclick = () => {
           saveConsent(false);
           hideCookieModal();
         };
-    
+
         document.getElementById("lang-switch")?.addEventListener("change", (e) => {
           setCookieModalLanguage(e.target.value);
         });

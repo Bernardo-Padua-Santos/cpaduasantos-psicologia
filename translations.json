@@ -11,8 +11,15 @@
         "book_your_consultation": "Marque já a sua consulta!",
         "book_now": "Marcar agora",
         "alt": {
-            "mission": "Missão, idiomas e valores: promover a saúde mental e o bem-estar psicológico, consultas online em português e inglês, com empatia, aceitação, transparência, crescimento pessoal, confidencialidade e ética.",
             "carolina": "Retrato de Carolina Pádua Santos"
+        },
+        "mission": {
+            "mission_title": "Missão",
+            "mission_text": "Promover a saúde mental e o bem-estar psicológico, proporcionando um ambiente seguro e acolhedor, onde cada pessoa se sinta compreendida e capaz de construir o seu próprio caminho",
+            "languages_title": "Idiomas",
+            "languages_text": "Consultas online em português e inglês",
+            "values_title": "Valores",
+            "values_text": "Empatia, aceitação, transparência, crescimento pessoal, confidencialidade, ética"
         },
         "quotes": {
           "jung": "“Quem olha para fora sonha, quem olha para dentro desperta.”",
@@ -215,8 +222,15 @@
     "book_your_consultation": "Book your consultation now!",
     "book_now": "Book Now",
     "alt": {
-      "mission": "Mission, languages and values: promoting mental health and psychological wellbeing, online consultations in Portuguese and English, with empathy, acceptance, transparency, personal growth, confidentiality and ethics.",
       "carolina": "Portrait of Carolina Pádua Santos"
+    },
+    "mission": {
+      "mission_title": "Mission",
+      "mission_text": "Promote mental health and psychological well-being by providing a safe and welcoming environment where each individual feels understood and capable of building their own path",
+      "languages_title": "Languages",
+      "languages_text": "Online consultations in Portuguese and English",
+      "values_title": "Values",
+      "values_text": "Empathy, acceptance, transparency, personal growth, confidentiality, ethics"
     },
     "quotes": {
       "jung": "“Who looks outside dreams, who looks inside awakes.”",

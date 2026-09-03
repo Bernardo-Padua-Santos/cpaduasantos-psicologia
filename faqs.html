@@ -489,35 +489,63 @@
         link.href = t.linkHref;
       }
     
+      const COOKIE_KEY = "cookies_consent";
+      const EXPIRY_DAYS_REJECTED = 1;
+      const EXPIRY_DAYS_ACCEPTED = 365;
+
       function showCookieModal() {
-        const modal = document.getElementById("cookie-modal");
-        modal.classList.add("show");
+        document.getElementById("cookie-modal").classList.add("show");
       }
-    
+
       function hideCookieModal() {
-        const modal = document.getElementById("cookie-modal");
-        modal.style.display = "none";
+        document.getElementById("cookie-modal").style.display = "none";
       }
-    
+
+      function readConsent() {
+        try {
+          return JSON.parse(localStorage.getItem(COOKIE_KEY));
+        } catch (e) {
+          return null; // corrupt value: treat it as no decision and ask again
+        }
+      }
+
+      function hasConsentExpired() {
+        const data = readConsent();
+        if (!data) return true;
+        return Date.now() > data.expires;
+      }
+
+      function saveConsent(value) {
+        const expiryDays = value ? EXPIRY_DAYS_ACCEPTED : EXPIRY_DAYS_REJECTED;
+        const expiry = Date.now() + expiryDays * 24 * 60 * 60 * 1000;
+        localStorage.setItem(COOKIE_KEY, JSON.stringify({ value, expires: expiry }));
+      }
+
       document.addEventListener("DOMContentLoaded", () => {
         const lang = document.getElementById("lang-switch")?.value || navigator.language.slice(0, 2);
         setCookieModalLanguage(lang);
-    
-        if (!localStorage.getItem("cookies_accepted")) {
+
+        const consent = readConsent();
+        if (hasConsentExpired()) {
           showCookieModal();
+        } else if (consent && consent.value) {
+          // Consent is still valid from an earlier visit. Without this branch the
+          // tag only ever loaded in the session where Accept was clicked, so a
+          // returning visitor who had accepted was never counted.
+          loadAnalytics();
         }
-    
+
         document.getElementById("cookie-accept").onclick = () => {
-          localStorage.setItem("cookies_accepted", "true");
+          saveConsent(true);
           hideCookieModal();
           loadAnalytics();
         };
-    
+
         document.getElementById("cookie-deny").onclick = () => {
-          localStorage.setItem("cookies_accepted", "false");
+          saveConsent(false);
           hideCookieModal();
         };
-    
+
         document.getElementById("lang-switch")?.addEventListener("change", (e) => {
           setCookieModalLanguage(e.target.value);
         });
