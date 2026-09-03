@@ -107,6 +107,29 @@
                 "<strong>Após a confirmação do pagamento</strong>, receberá por e-mail o link de acesso à sessão."
             ]
         },
+        "booking": {
+            "page_title": "Marcar consulta",
+            "intro": "As consultas realizam-se por videochamada. Preencha os campos abaixo com a sua disponibilidade e entrarei em contacto por e-mail com uma proposta de agendamento.",
+            "summary": "45€ (IVA incluído) · 50 minutos · Google Meet ou Microsoft Teams · 2ª feira a sábado",
+            "name": "Nome (primeiro e último)",
+            "email": "E-mail",
+            "age": "Idade",
+            "age_hint": "Se tiver menos de 18 anos, a marcação tem de ser feita por um dos pais ou pelo/a representante legal.",
+            "guardian": "Nome do/a representante legal",
+            "guardian_hint": "Este campo aparece porque indicou uma idade inferior a 18 anos. O consentimento para o acompanhamento é confirmado antes da primeira sessão.",
+            "availability": "Disponibilidade de horários (dias e horas preferenciais)",
+            "availability_placeholder": "Por exemplo: terças e quintas depois das 18h, ou sábados de manhã.",
+            "platform": "Plataforma preferencial",
+            "platform_teams": "Microsoft Teams",
+            "platform_meet": "Google Meet",
+            "language": "Idioma da consulta",
+            "language_pt": "Português",
+            "language_en": "Inglês",
+            "no_reason_notice": "Não lhe peço aqui o motivo da consulta. Falaremos com calma na primeira sessão, que é o lugar certo para isso.",
+            "consent_html": "Li e aceito a <a href=\"politica-de-privacidade.html\" target=\"_blank\" rel=\"noopener\">Política de Privacidade</a> e autorizo o tratamento dos meus dados para marcação desta consulta.",
+            "submit": "Enviar pedido de marcação",
+            "steps_title": "O que acontece a seguir"
+        },
         "contacts": {
             "contact_description": "Para mais informações ou esclarecimento de dúvidas, não hesite em entrar em contacto:",
             "contact_form_name": "Nome",
@@ -288,6 +311,29 @@
         "<strong>After payment is confirmed</strong>, you will receive an email with the video call access link."
       ]
     },
+  "booking": {
+    "page_title": "Book an appointment",
+    "intro": "Sessions take place by video call. Fill in your availability below and I will email you with a proposed time.",
+    "summary": "€45 (VAT included) · 50 minutes · Google Meet or Microsoft Teams · Monday to Saturday",
+    "name": "First name and surname",
+    "email": "Email",
+    "age": "Age",
+    "age_hint": "If you are under 18, the booking must be made by a parent or legal guardian.",
+    "guardian": "Parent or legal guardian's name",
+    "guardian_hint": "This field appears because the age entered is under 18. Consent for the sessions is confirmed before the first appointment.",
+    "availability": "Availability (preferred days and times)",
+    "availability_placeholder": "For example: Tuesdays and Thursdays after 6pm, or Saturday mornings.",
+    "platform": "Preferred platform",
+    "platform_teams": "Microsoft Teams",
+    "platform_meet": "Google Meet",
+    "language": "Language of the session",
+    "language_pt": "Portuguese",
+    "language_en": "English",
+    "no_reason_notice": "I am not asking your reason for booking here. We will talk about it in the first session, which is the right place for it.",
+    "consent_html": "I have read and accept the <a href=\"privacy-policy.html\" target=\"_blank\" rel=\"noopener\">Privacy Policy</a> and consent to my data being processed in order to arrange this appointment.",
+    "submit": "Send booking request",
+    "steps_title": "What happens next"
+  },
   "contacts": {
     "contact_description": "For more information or any questions, feel free to get in touch:",
     "contact_form_name": "Name",

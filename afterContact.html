@@ -45,13 +45,28 @@
   <script>
     const params = new URLSearchParams(window.location.search);
     const lang = params.get("lang") || "pt";
+    const isBooking = params.get("type") === "booking";
 
-    if (lang === "en") {
-      document.documentElement.lang = "en";
-      document.getElementById("thank-you-title").innerText = "Thank You!";
-      document.getElementById("thank-you-text").innerText = "Your message was successfully sent. I’ll get back to you as soon as possible.";
-      document.getElementById("back-button").innerText = "Return to website";
-    }
+    const copy = {
+      pt: {
+        title: "Obrigada!",
+        contact: "A sua mensagem foi enviada com sucesso. Entrarei em contacto consigo o mais brevemente possível.",
+        booking: "O seu pedido de marcação foi enviado com sucesso. Entrarei em contacto por e-mail com uma proposta de agendamento, de acordo com a disponibilidade que indicou.",
+        back: "Voltar ao site"
+      },
+      en: {
+        title: "Thank You!",
+        contact: "Your message was successfully sent. I’ll get back to you as soon as possible.",
+        booking: "Your booking request was sent successfully. I’ll email you with a proposed time, based on the availability you gave.",
+        back: "Return to website"
+      }
+    };
+
+    const t = copy[lang] || copy.pt;
+    document.documentElement.lang = copy[lang] ? lang : "pt";
+    document.getElementById("thank-you-title").innerText = t.title;
+    document.getElementById("thank-you-text").innerText = isBooking ? t.booking : t.contact;
+    document.getElementById("back-button").innerText = t.back;
   </script>
 </body>
 </html>

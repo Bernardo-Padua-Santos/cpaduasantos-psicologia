@@ -33,6 +33,7 @@ PAIRS = {
     "script_consultations.js": "consultas.html",
     "script_contact.js": "contact.html",
     "script_faqs.js": "faqs.html",
+    "script_marcacao.js": "marcacao.html",
 }
 
 # Trailing JS method calls that are not part of the translation key path.
