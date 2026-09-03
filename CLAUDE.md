@@ -110,7 +110,13 @@ object survives. There are no text-in-image cases left; do not reintroduce one.
 - Contact form posts to **web3forms** (`contact.html`). Before submit, an inline script fills two
   hidden fields: `lang` (read from whichever language `<select>` is currently visible) and `redirect`,
   an absolute URL to `afterContact.html?lang=…`. The redirect is hard-coded to the production domain,
-  so submitting from localhost bounces to the live site.
+  so `?lang=` matters there too. web3forms enforces this on its free tier: cross-domain redirects
+  need a paid plan, so submitting from `localhost` does **not** bounce to the live site — the
+  submitting origin and the redirect target are different domains, and web3forms silently falls
+  back to its own generic success page instead. Confirmed by testing both `contact.html` and
+  `marcacao.html` from localhost. On the real domain the two match, which is the case web3forms
+  documents as supported on the free tier — but that means this redirect can only be verified
+  from the live site, never from localhost.
 - Booking is `marcacao.html`, linked from `index.html`, `consultas.html` and `faqs.html`. It posts to
   the same web3forms key as the contact form — deliberately, so the site does not gain a second
   processor — and redirects to `afterContact.html?lang=…&type=booking`, which switches the thank-you
