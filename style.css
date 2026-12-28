@@ -207,6 +207,8 @@ blockquote {
   border-left: 4px solid #b57e79;
   color: #555;
   box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.08);
+  /* At 100% width (mobile) the padding made aboutMe.html scroll sideways. */
+  box-sizing: border-box;
   width: 95%; /* Stretch quotes for balance */
 }
 
@@ -262,6 +264,8 @@ blockquote span {
 
 
 button {
+  /* Buttons do not inherit the page font; without this they render in Arial. */
+  font-family: inherit;
   padding: 15px 30px;
   font-size: 18px;
   cursor: pointer;
@@ -280,99 +284,6 @@ button:hover {
   /* was #2980b9, a bright blue left over from a template and off-palette */
   background-color: #804848;
 }
-
-.testimonial-slider {
-  width: 95%;
-  max-width: 900px;
-  margin: 40px auto;
-  background: #fffefc;
-  padding: 40px 30px;
-  border-radius: 12px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-  text-align: center;
-  position: relative;
-  transition: all 0.3s ease-in-out;
-}
-
-.testimonial-slider h3 {
-  color: #a35d5d;
-  font-size: 1.6rem;
-  margin-bottom: 30px;
-  font-weight: bold;
-}
-
-.testimonial {
-  font-style: italic;
-  font-size: 1.2rem;
-  color: #444;
-  position: relative;
-  padding: 0 20px;
-  line-height: 1.7;
-}
-
-.testimonial::before,
-.testimonial::after {
-  content: "“";
-  font-size: 3rem;
-  color: #d8a7a2;
-  position: absolute;
-  top: -10px;
-}
-
-.testimonial::before {
-  left: -10px;
-}
-
-.testimonial::after {
-  content: "”";
-  right: -10px;
-}
-
-.author {
-  margin-top: 15px;
-  font-size: 1rem;
-  color: #888;
-  font-style: normal;
-}
-
-.navigation {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 25px;
-}
-
-.nav-arrow {
-  font-size: 28px;
-  color: #a35d5d;
-  cursor: pointer;
-  transition: color 0.2s;
-}
-
-.nav-arrow:hover {
-  color: #7a3e3e;
-}
-
-.dots {
-  display: flex;
-  justify-content: center;
-  margin-top: 20px;
-  gap: 6px;
-}
-
-.dot {
-  width: 12px;
-  height: 12px;
-  background: #e3c4c4;
-  border-radius: 50%;
-  cursor: pointer;
-  transition: background 0.3s;
-}
-
-.dot.active {
-  background: #a35d5d;
-}
-
 
 footer {
   text-align: center;
@@ -528,6 +439,9 @@ footer {
 #contact-form textarea,
 #booking-form input,
 #booking-form textarea {
+  /* box-sizing is set on body only and does not inherit, so without this the
+     padding and border push every field 18px past the form's own padding. */
+  box-sizing: border-box;
   width: 100%;
   padding: 8px;
   border: 1px solid #ddd;
@@ -980,6 +894,9 @@ img {
     flex-direction: column;
     align-items: center;
     text-align: center;
+    /* Without this the text runs into both edges of the screen. */
+    box-sizing: border-box;
+    padding: 0 20px;
   }
 
   .about-image {
@@ -993,10 +910,7 @@ img {
 
   .video-container h1 {
     font-size: 2em;
-  }
-
-  .testimonial-slider {
-    padding: 20px 15px;
+    padding: 0 20px;
   }
 
   .faq-container {

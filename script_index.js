@@ -8,23 +8,6 @@ let lang = (urlLang === 'pt' || urlLang === 'en')
   : (localStorage.getItem('lang') || 'pt');
 localStorage.setItem('lang', lang);
 
-let testimonials = []; // This will hold the array of testimonials from the JSON
-let currentIndex = 0;
-
-const testimonialEl = document.querySelector(".testimonial");
-const authorEl = document.querySelector(".author");
-const dots = document.querySelectorAll(".dot");
-
-function updateTestimonial(index) {
-  if (testimonials.length > 0) {
-    testimonialEl.innerHTML = testimonials[index];
-  }
-
-  dots.forEach((dot, i) => {
-    dot.classList.toggle("active", i === index);
-  });
-}
-
 document.addEventListener("DOMContentLoaded", () => {
   let translations = {};
 
@@ -72,13 +55,6 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("languages-text").innerText = translations[lang].mission.languages_text;
     document.getElementById("values-title").innerText = translations[lang].mission.values_title;
     document.getElementById("values-text").innerText = translations[lang].mission.values_text;
-    document.getElementById("testimonials_title").innerText = translations[lang].testimonials_title;
-
-    // Update testimonials array and render first one
-    testimonials = translations[lang].testimonials;
-    currentIndex = 0;
-    updateTestimonial(currentIndex);
-
     // Termos de utilização
     document.getElementById("terms-title").innerText = translations[lang].terms.title;
     document.getElementById("terms-intro").innerText = translations[lang].terms.intro;
@@ -155,23 +131,6 @@ document.addEventListener("DOMContentLoaded", () => {
       setLanguage(lang);
     });
   }
-});
-
-document.getElementById("prev").addEventListener("click", () => {
-  currentIndex = (currentIndex - 1 + testimonials.length) % testimonials.length;
-  updateTestimonial(currentIndex);
-});
-
-document.getElementById("next").addEventListener("click", () => {
-  currentIndex = (currentIndex + 1) % testimonials.length;
-  updateTestimonial(currentIndex);
-});
-
-dots.forEach((dot) => {
-  dot.addEventListener("click", () => {
-    currentIndex = parseInt(dot.getAttribute("data-index"));
-    updateTestimonial(currentIndex);
-  });
 });
 
 // Exposed as a promise so setLanguage() can wait for the footer DOM to exist

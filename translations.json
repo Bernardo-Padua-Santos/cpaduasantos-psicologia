@@ -19,22 +19,12 @@
             "languages_title": "Idiomas",
             "languages_text": "Consultas online em português e inglês",
             "values_title": "Valores",
-            "values_text": "Empatia, aceitação, transparência, crescimento pessoal, confidencialidade, ética"
+            "values_text": "Empatia, aceitação, transparência, confidencialidade, ética"
         },
         "quotes": {
           "jung": "“Quem olha para fora sonha, quem olha para dentro desperta.”",
           "jung_author": "Carl Jung"
         },
-        "testimonials_title": "Testemunhos",
-        "testimonials": [
-          "Sempre fui aquela pessoa que dizia ‘sim’ a tudo para evitar conflitos e agradar os outros. A pouco e pouco, estou a aprender a colocar limites sem sentir culpa.<br><small>(33 anos)</small>",
-          "Percebi que repetia sempre os mesmos padrões nos meus relacionamentos. Foi difícil, mas finalmente consigo criar relações mais saudáveis e sem medo de perder o outro.<br><small>(42 anos)</small>",
-          "No início, estava um bocado cético, mas acabei por encontrar um espaço de confiança. Sinto-me mais leve.<br><small>(34 anos)</small>",
-          "A terapia ajudou-me a comunicar melhor com a minha família. Antes, evitava conversas difíceis, agora sinto-me mais segura para expressar o que penso e sinto e impor os meus limites.<br><small>(43 anos)</small>",
-          "Percebi que o problema não era sempre ‘os outros’, mas a forma como eu reagia. Mudei a maneira como lido com conflitos e noto a diferença nas minhas relações.<br><small>(17 anos)</small>",
-          "Antes, olhava para o espelho e só via defeitos. Comparava-me sempre com os outros e achava que nunca era boa o suficiente. Agora consigo reconhecer o meu valor para além da aparência e a sentir-me bem comigo mesma e a confiar mais em mim. É um caminho.<br><small>(30 anos)</small>",
-          "Agora, com as estratégias que aprendi, consigo parar o ciclo de pensamentos negativos e lidar com a ansiedade de forma mais tranquila.<br><small>(52 anos)</small>"
-        ],
         "about_text": [
             "Psicóloga Clínica (Cédula Profissional nº 26083) pela Faculdade de Psicologia da Universidade de Lisboa.",
             "Experiência profissional em contexto clínico, hospitalar (público e privado) e comunitário, com crianças, adolescentes e adultos.",
@@ -69,7 +59,7 @@
                 "author": "Aaron Beck"
             },
             "closing": "No meu dia-a-dia, o que mais me inspira é a resiliência das pessoas com quem trabalho. É a força delas que me motiva a continuar a procurar novas formas de ajudar, sempre com a crença de que o ser humano é capaz de se transformar e (re)construir a sua história de vida.",
-            "invite": "Se está pront@ para dar um passo em direção à mudança e ao bem-estar, estou aqui para caminhar consigo.",
+            "invite": "Se quer dar um passo em direção à mudança e ao bem-estar, estou aqui para caminhar consigo.",
             "signature": {
                 "name": "Carolina Pádua Santos",
                 "position": "Membro efetivo da Ordem dos Psicólogos Portugueses",
@@ -81,7 +71,7 @@
             "intro_text_html": "A <strong>consulta online</strong> é uma <strong>alternativa segura, eficaz e confortável</strong> para quem procura apoio psicológico sem os desafios das deslocações. Com um funcionamento semelhante ao da consulta presencial, o <strong>acompanhamento online segue todas as diretrizes da prática clínica</strong>, garantindo um processo terapêutico de qualidade e sem comprometer os resultados.",
             "cards": [
                 { "title": "Público-alvo", "text": "Adolescentes e Adultos" },
-                { "title": "Custo", "text": "45€ (valor com IVA incluído)" },
+                { "title": "Custo", "text": "50€ (valor com IVA incluído)" },
                 { "title": "Duração", "text": "50 minutos" },
                 { "title": "Plataforma", "text": "Google Meet ou Microsoft Teams" },
                 { "title": "Horários flexíveis", "text": "2ª feira a sábado", "note": "mediante disponibilidade" }
@@ -89,21 +79,15 @@
             "areas_title": "Áreas de intervenção",
             "areas": [
                 "Ansiedade",
+                "Gestão do stress",
                 "Depressão",
                 "Autoestima",
-                "Comunicação",
-                "Mudanças de vida",
+                "Comunicação e assertividade",
                 "Desenvolvimento pessoal",
+                "Mudanças e transições de vida",
                 "Burnout",
-                "Perturbações do sono",
-                "Perturbações do comportamento alimentar",
                 "Relacionamentos interpessoais, amorosos e familiares",
-                "Psicologia Perinatal (saúde mental na gravidez e pós-parto)",
-                "Aconselhamento parental",
-                "Perturbações do neurodesenvolvimento",
-                "Gestão e autorregulação de emoções",
-                "Medos e fobias",
-                "Adaptação a doenças crónicas"
+                "Aconselhamento parental"
             ],
             "booking_title": "Agende a sua consulta!",
             "booking_steps_html": [
@@ -117,7 +101,7 @@
         "booking": {
             "page_title": "Marcar consulta",
             "intro": "As consultas realizam-se por videochamada. Preencha os campos abaixo com a sua disponibilidade e entrarei em contacto por e-mail com uma proposta de agendamento.",
-            "summary": "45€ (IVA incluído) · 50 minutos · Google Meet ou Microsoft Teams · 2ª feira a sábado",
+            "summary": "50€ (IVA incluído) · 50 minutos · Google Meet ou Microsoft Teams · 2ª feira a sábado",
             "name": "Nome (primeiro e último)",
             "email": "E-mail",
             "age": "Idade",
@@ -230,22 +214,12 @@
       "languages_title": "Languages",
       "languages_text": "Online consultations in Portuguese and English",
       "values_title": "Values",
-      "values_text": "Empathy, acceptance, transparency, personal growth, confidentiality, ethics"
+      "values_text": "Empathy, acceptance, transparency, confidentiality, ethics"
     },
     "quotes": {
       "jung": "“Who looks outside dreams, who looks inside awakes.”",
       "jung_author": "Carl Jung"
     },
-    "testimonials_title": "Feedback",
-    "testimonials": [
-      "I used to be the kind of person who said ‘yes’ to everything to avoid conflict and please others. Gradually, I'm learning to set boundaries without feeling guilty.<br><small>(33 years old)</small>",
-      "I realized I kept repeating the same patterns in my relationships. It was hard, but I can now build healthier relationships without fear of losing the other.<br><small>(42 years old)</small>",
-      "At first, I was a bit skeptical, but I ended up finding a safe space. I feel lighter now.<br><small>(34 years old)</small>",
-      "Therapy helped me communicate better with my family. I used to avoid difficult conversations, now I feel more confident expressing myself and setting boundaries.<br><small>(43 years old)</small>",
-      "I realized the problem wasn’t always ‘others,’ but how I reacted. I changed how I handle conflict, and I can see the difference in my relationships.<br><small>(17 years old)</small>",
-      "I used to look in the mirror and only see flaws. I always compared myself to others and thought I was never good enough. Now I recognize my worth beyond appearance, feel better about myself and trust myself more. It’s a journey.<br><small>(30 years old)</small>",
-      "Now, with the strategies I’ve learned, I’m able to break the cycle of negative thoughts and manage my anxiety more calmly.<br><small>(52 years old)</small>"
-    ],
     "about_text": [
       "Clinical Psychologist (Professional Registration No. 26083) from the Faculty of Psychology at the University of Lisbon.",
       "Professional experience in clinical, hospital (public and private) and community settings, working with children, adolescents and adults.",
@@ -292,7 +266,7 @@
       "intro_text_html": "<strong>Online therapy</strong> is a <strong>safe, effective, and comfortable alternative</strong> for those seeking psychological support without the challenges of commuting. With a structure similar to in-person sessions, <strong>online therapy follows all clinical practice guidelines</strong>, ensuring a high-quality therapeutic process with no compromise on results.",
       "cards": [
         { "title": "Target", "text": "Adolescents and Adults" },
-        { "title": "Cost", "text": "45€ (VAT included)" },
+        { "title": "Cost", "text": "50€ (VAT included)" },
         { "title": "Duration", "text": "50 minutes" },
         { "title": "Platform", "text": "Google Meet or Microsoft Teams" },
         { "title": "Flexible scheduling", "text": "Monday to Saturday", "note": "subject to availability" }
@@ -300,21 +274,15 @@
       "areas_title": "Fields of intervention",
       "areas": [
         "Anxiety",
+        "Stress management",
         "Depression",
         "Self-esteem",
-        "Communication",
-        "Life transitions",
-        "Self-Development",
+        "Communication and assertiveness",
+        "Personal development",
+        "Life changes and transitions",
         "Burnout",
-        "Sleep disorders",
-        "Eating disorders",
         "Interpersonal, romantic, and family relationships",
-        "Perinatal Psychology (mental health during pregnancy and postpartum)",
-        "Parental counseling",
-        "Neurodevelopmental disorders",
-        "Emotion management and self-regulation",
-        "Fears and phobias",
-        "Adaptation to chronic illnesses"
+        "Parental counseling"
       ],
       "booking_title": "Book your consultation!",
       "booking_steps_html": [
@@ -328,7 +296,7 @@
   "booking": {
     "page_title": "Book an appointment",
     "intro": "Sessions take place by video call. Fill in your availability below and I will email you with a proposed time.",
-    "summary": "€45 (VAT included) · 50 minutes · Google Meet or Microsoft Teams · Monday to Saturday",
+    "summary": "€50 (VAT included) · 50 minutes · Google Meet or Microsoft Teams · Monday to Saturday",
     "name": "First name and surname",
     "email": "Email",
     "age": "Age",
